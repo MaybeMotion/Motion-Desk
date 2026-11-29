@@ -1,0 +1,20 @@
+/* Page-level touches that Zoho's variables don't reach. */
+
+/* Text selection in the accent colour. */
+:where([data-motion-theme]) ::selection {
+  background: var(--md-accent-soft);
+}
+
+/* Scrollbars: thin, rounded, theme-coloured. Standard properties only, so it's
+   one cheap rule for every scroller. */
+:where([data-motion-theme]) * {
+  scrollbar-color: var(--md-scroll) transparent;
+  scrollbar-width: thin;
+}
+
+/* Keyboard focus stays visible, in the accent colour. :focus-visible only, so
+   mouse clicks don't flash rings. */
+:where([data-motion-theme]) :focus-visible {
+  outline: 2px solid var(--md-accent-ring);
+  outline-offset: 1px;
+}

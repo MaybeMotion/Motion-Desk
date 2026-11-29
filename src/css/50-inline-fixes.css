@@ -1,0 +1,8 @@
+/* Elements Zoho colours with inline style="" from script. Inline styles can
+   only be overridden with !important, so each one here is a deliberate,
+   single-property exception. Keep this list short. */
+
+/* Social module onboarding page: style="background: rgb(248, 248, 248)". */
+:where([data-motion-theme]) :where(@sel(social.onboarding)) {
+  background: var(--md-bg) !important;
+}

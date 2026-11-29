@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["build-tool"]
+
+[profile.release]
+opt-level = 3

@@ -1,0 +1,109 @@
+/* Page and view transitions. Zoho is a single-page app: switching module or
+   view, or opening a ticket, mounts fresh containers. A keyframe animation
+   plays on each as it arrives, so no script watches the page. fill-mode is
+   "backwards": once finished, no transform is left behind (no lingering
+   stacking context or containing block for Zoho's popups).
+
+   Styles (popup → Transitions), via data-motion-trans on <html>:
+     slide (default)  pages rise, tickets swipe in from the right, rows wave
+     fade             cross-fade only
+     zoom             gentle scale-up
+     circle           a soft feathered iris opens over the new content
+   Gated like all motion: OS reduced-motion + the Animations switch. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+@keyframes md-page-in   { from { opacity: 0; transform: translateY(18px); } }
+@keyframes md-ticket-in { from { opacity: 0; transform: translateX(36px); } }
+@keyframes md-panel-in  { from { opacity: 0; transform: translateX(20px); } }
+@keyframes md-row-in    { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+@keyframes md-fade      { from { opacity: 0; } }
+@keyframes md-zoom-in   { from { opacity: 0; transform: scale(0.965); } }
+
+
+/* ---- Slide (default) ---------------------------------------------------- */
+:where([data-motion-anim="on"]:not([data-motion-trans="fade"], [data-motion-trans="zoom"], [data-motion-trans="circle"])) {
+  & :where(@sel(pages.list_page)) {
+    animation: md-page-in var(--md-dur-page) var(--md-ease-out) backwards;
+  }
+  & :where(@sel(pages.ticket_thread)) {
+    animation: md-ticket-in var(--md-dur-page) var(--md-ease-pop) backwards;
+  }
+  & :where(@sel(pages.ticket_panel)) {
+    animation: md-panel-in var(--md-dur-page) var(--md-ease-pop) calc(70ms * var(--md-speed)) backwards;
+  }
+  & :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)) {
+    animation: md-row-in var(--md-dur-open) var(--md-ease-pop) calc(var(--md-i, 0) * 32ms * var(--md-speed) + 60ms) backwards;
+  }
+}
+
+/* ---- Fade ------------------------------------------------------------------ */
+:where([data-motion-anim="on"][data-motion-trans="fade"]) {
+  & :where(@sel(pages.list_page), @sel(pages.ticket_thread), @sel(pages.ticket_panel)) {
+    animation: md-fade var(--md-dur-page) var(--md-ease-out) backwards;
+  }
+  & :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)) {
+    animation: md-fade var(--md-dur-open) var(--md-ease-out) calc(var(--md-i, 0) * 24ms * var(--md-speed)) backwards;
+  }
+}
+
+/* ---- Zoom ------------------------------------------------------------------ */
+:where([data-motion-anim="on"][data-motion-trans="zoom"]) {
+  & :where(@sel(pages.list_page), @sel(pages.ticket_thread)) {
+    animation: md-zoom-in var(--md-dur-page) var(--md-ease-pop) backwards;
+    transform-origin: 50% 30%;
+  }
+  & :where(@sel(pages.ticket_panel)) {
+    animation: md-zoom-in var(--md-dur-page) var(--md-ease-pop) calc(70ms * var(--md-speed)) backwards;
+  }
+  & :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)) {
+    animation: md-zoom-in var(--md-dur-open) var(--md-ease-pop) calc(var(--md-i, 0) * 28ms * var(--md-speed)) backwards;
+  }
+}
+
+/* ---- Circle ----------------------------------------------------------------
+   A soft iris opens over new content: lists from the top-left (by the nav),
+   tickets from the middle of their left edge (where the ticket was clicked).
+   The mask is a radial gradient whose outer quarter fades (feathered edge);
+   only mask-size animates (gradients themselves don't interpolate), and every
+   mask property lives inside the keyframes, so nothing is left to paint once
+   the animation ends. */
+@keyframes md-iris-list {
+  from { -webkit-mask-image: radial-gradient(circle farthest-corner at 0% 0%, #000 75%, transparent 100%); mask-image: radial-gradient(circle farthest-corner at 0% 0%, #000 75%, transparent 100%);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0;
+         -webkit-mask-size: 0% 0%; mask-size: 0% 0%; opacity: 0.6; }
+  to   { -webkit-mask-image: radial-gradient(circle farthest-corner at 0% 0%, #000 75%, transparent 100%); mask-image: radial-gradient(circle farthest-corner at 0% 0%, #000 75%, transparent 100%);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0;
+         -webkit-mask-size: 300% 300%; mask-size: 300% 300%; opacity: 1; }
+}
+@keyframes md-iris-ticket {
+  from { -webkit-mask-image: radial-gradient(circle farthest-corner at 0% 50%, #000 75%, transparent 100%); mask-image: radial-gradient(circle farthest-corner at 0% 50%, #000 75%, transparent 100%);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 50%; mask-position: 0 50%;
+         -webkit-mask-size: 0% 0%; mask-size: 0% 0%; opacity: 0.6; }
+  to   { -webkit-mask-image: radial-gradient(circle farthest-corner at 0% 50%, #000 75%, transparent 100%); mask-image: radial-gradient(circle farthest-corner at 0% 50%, #000 75%, transparent 100%);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 50%; mask-position: 0 50%;
+         -webkit-mask-size: 300% 300%; mask-size: 300% 300%; opacity: 1; }
+}
+:where([data-motion-anim="on"][data-motion-trans="circle"]) {
+  & :where(@sel(pages.list_page)) {
+    animation: md-iris-list calc(var(--md-dur-page) * 1.6) var(--md-ease-in-out) backwards;
+  }
+  & :where(@sel(pages.ticket_thread), @sel(pages.ticket_panel)) {
+    animation: md-iris-ticket calc(var(--md-dur-page) * 1.6) var(--md-ease-in-out) backwards;
+  }
+  & :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)) {
+    animation: md-fade var(--md-dur-open) var(--md-ease-out) calc(var(--md-i, 0) * 24ms * var(--md-speed) + 120ms) backwards;
+  }
+}
+
+/* Row wave order: the nth row waits n × step. Past 14, rows are below the
+   fold anyway and come in with the last group. */
+:where([data-motion-anim="on"]) :where(@sel(pages.row_wrapper)) {
+  &:nth-child(2) { --md-i: 1; }  &:nth-child(3) { --md-i: 2; }  &:nth-child(4) { --md-i: 3; }
+  &:nth-child(5) { --md-i: 4; }  &:nth-child(6) { --md-i: 5; }  &:nth-child(7) { --md-i: 6; }
+  &:nth-child(8) { --md-i: 7; }  &:nth-child(9) { --md-i: 8; }  &:nth-child(10) { --md-i: 9; }
+  &:nth-child(11) { --md-i: 10; } &:nth-child(12) { --md-i: 11; } &:nth-child(13) { --md-i: 12; }
+  &:nth-child(n+14) { --md-i: 13; }
+}
+
+} /* prefers-reduced-motion */

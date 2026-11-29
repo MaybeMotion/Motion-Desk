@@ -1,0 +1,13 @@
+/* Top bar. Zoho draws it dark with "inverse" (white) text; in Motion it is an
+   ordinary surface, so inverse text inside it becomes normal text. Scoped
+   variable override: one rule, no per-element styling. */
+:where([data-motion-theme]) :where(@sel(app.topbar)) {
+  --zd-text-inverse: var(--md-text);
+}
+
+/* The logo SVG gets its colour from an inline style="fill:#fff" written by
+   Zoho's script (white for its dark bar). Inline styles can only be beaten by
+   !important, so it is needed here, and only here. */
+:where([data-motion-theme]) :where(@sel(app.logo_paths)) {
+  fill: var(--md-text) !important;
+}

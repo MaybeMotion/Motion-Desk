@@ -1,0 +1,8 @@
+/* Compact mode: tighter ticket list. Zoho's classic row is min-height 70px
+   with 13px vertical padding; its two lines of content need ~41px, so 46px
+   with 5px padding never clips. Zoho's rule is unlayered (0,2,0), so
+   :not(#\9) is needed to outrank it. */
+:where([data-motion-compact="on"]) @sel(compact.row_inner):not(#\9) {
+  min-height: 46px;
+  padding-block: 5px;
+}

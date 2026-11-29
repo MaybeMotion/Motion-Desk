@@ -1,0 +1,19 @@
+/* Reply / comment editor. It lives in an about:blank iframe; the content
+   script runs there too (match_about_blank), so the frame gets the same
+   theme attribute as the page. */
+:where([data-motion-theme]) :where(@sel(editor.body)) {
+  color: var(--md-text);
+  caret-color: var(--md-accent);
+  /* Zoho's editor scrollbar reads these, but they're only defined in the
+     main document; give them theme values inside the frame. */
+  --zd-scroll-thump: var(--md-scroll);
+  --zd-scroll-bg: transparent;
+  --zd-scroll-corner-bg: transparent;
+  --zd-scroll-border: transparent;
+}
+:where([data-motion-theme]) :where(@sel(editor.body)) :where(a) {
+  color: var(--md-accent);
+}
+:where([data-motion-theme]) :where(@sel(editor.body)) :where(blockquote) {
+  border-color: var(--md-border-strong);
+}

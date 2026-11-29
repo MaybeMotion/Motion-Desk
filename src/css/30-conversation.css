@@ -1,0 +1,27 @@
+/* Email and comment bodies in the ticket thread.
+   Dark Motion themes invert them (the same trick as Zoho's own dark mode) so
+   white HTML emails turn dark; light themes show them as sent. This is the
+   same in every Zoho mode, because Zoho only inverts in its dark mode.
+   --md-content-* are computed per theme by motiondesk-build.
+
+   Zoho's rules here are unlayered and up to (0,3,0) specific (contrast
+   levels), so these use :not(#\9) for id-level specificity rather than
+   !important. Bodies the agent switched to "view in light background" are
+   left exactly as Zoho shows them. */
+:where([data-motion-theme]) @sel(ticket.content):not(@sel(ticket.content_light_bg) *):not(@sel(ticket.content_light_bg)):not(#\9) {
+  color: var(--md-content-text);
+  filter: var(--md-content-filter);
+}
+:where([data-motion-theme]) :where(@sel(ticket.content)) a:not(@sel(ticket.content_light_bg) *):not(#\9) {
+  color: var(--md-content-link);
+}
+
+/* Media: Zoho re-inverts every img/video under its invert wrapper. Reset that,
+   then re-invert only what sits inside an inverted body, so pictures always
+   keep their real colours. */
+:where([data-motion-theme]) :where(@sel(ticket.content_inverted)) :where(img, video):not(#\9) {
+  filter: none;
+}
+:where([data-motion-theme]) :where(@sel(ticket.content)) :where(img, video):not(@sel(ticket.content_light_bg) *):not(#\9) {
+  filter: var(--md-content-filter);
+}

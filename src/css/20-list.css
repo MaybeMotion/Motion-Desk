@@ -1,0 +1,12 @@
+/* Ticket and module lists. Colours come from Zoho's variables; this only adds
+   the Motion feel. */
+
+/* Rounded rows so the hover/selected highlight reads as a soft pill. */
+:where([data-motion-theme]) :where(@sel(list.row)) {
+  border-radius: var(--md-radius-sm);
+}
+
+/* Hook the root so later phases can scope app-wide rules. */
+:where([data-motion-theme]) :where(@sel(app.root)) {
+  accent-color: var(--md-accent);
+}

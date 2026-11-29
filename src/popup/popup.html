@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-motion-theme="midnight">
+<head>
+<meta charset="utf-8">
+<title>MotionDesk</title>
+<link rel="stylesheet" href="../motiondesk.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true"></div>
+  <h1>MotionDesk</h1>
+  <button id="off" class="ghost" type="button" title="Show Zoho Desk's own theme">Zoho default</button>
+</header>
+<section aria-labelledby="t-themes">
+  <h2 id="t-themes">Theme</h2>
+  <div id="themes" class="themes" role="radiogroup" aria-labelledby="t-themes"></div>
+</section>
+<section class="accent" aria-labelledby="t-accent">
+  <div class="accent-head">
+    <h2 id="t-accent">Accent</h2>
+    <button id="reset-accent" class="link" type="button" hidden>Use theme accent</button>
+  </div>
+  <div id="swatches" class="swatches">
+    <label class="swatch custom" title="Pick any colour">
+      <input id="picker" type="color" aria-label="Custom accent colour">
+    </label>
+  </div>
+</section>
+<section class="opts">
+  <label class="row"><span>Animations</span><input id="anim" type="checkbox" role="switch"></label>
+  <label class="row"><span>Compact ticket list</span><input id="compact" type="checkbox" role="switch"></label>
+</section>
+<p class="note">Your own themes in <code>%APPDATA%\Motion\themes</code> appear here after rebuilding MotionDesk (<code>cargo run</code>) and reloading the extension.</p>
+<script src="themes.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+# MotionDesk
+
+A Chrome extension (Manifest V3) that re-themes the Zoho Desk agent app with
+the Motion themes. Runtime is one stylesheet plus an 824-byte content script;
+everything else happens at build time in Rust.
+
+## Build
+
+```powershell
+cargo run -p motiondesk-build              # -> dist/ (unpacked extension)
+cargo run -p motiondesk-build -- --watch   # rebuild on every change (dev build)
+cargo run -p motiondesk-build -- --zip     # release build + MotionDesk-<version>.zip for the Web Store
+cargo run -p motiondesk-build -- --strict  # treat contrast warnings / bad user themes as errors
+```
+
+Each build prints the content script and stylesheet sizes, how many Zoho
+variables were mapped, and any WCAG AA contrast warnings.
+
+`--dev` and `--watch` builds add `dev-reload.js`: a service worker that reloads
+the extension and refreshes open Zoho Desk tabs whenever a new build lands.
+Dev builds also let the Zoho page (and only it) read the stylesheet and set
+the stored setting through the dev worker, for automated checks. `--inert`
+is a dev build that injects nothing: the "without MotionDesk" baseline for
+performance comparisons. None of this is ever part of a `--zip` build. The
+extension shows as "MotionDesk (dev)" / "(dev, inert)".
+
+## Load it in Chrome
+
+1. `chrome://extensions` → turn on **Developer mode**.
+2. **Load unpacked** → choose `dist/`.
+3. Open Zoho Desk, click the MotionDesk toolbar icon, pick a theme.
+
+## How it works
+
+Zoho Desk takes its colours from ~7,000 CSS custom properties (`--zdt_*`,
+`--dot_*`, `--zd-*`) that it declares inside `@layer dot-variables.*`. The
+build reads a snapshot of Zoho's own stylesheets (`zoho/css/`), resolves every
+colour variable, works out its role from its name and colour (background, text,
+border, accent, hover, selected ...) and points it at a Motion token
+(`--md-bg`, `--md-text` ...). Our stylesheet is not in a layer, so it wins over
+Zoho's layered declarations with zero specificity: no `!important`.
+
+How the mapping decides, in order:
+
+1. **Role-named variables** (`--zdt_list_hover_bg`, `--zd-text-primary`):
+   role from the name (bg / text / border, hover / selected / popup ...) and
+   the colour's lightness and hue (Zoho blue → accent, red → danger ...).
+   Variables that exist only in Zoho's dark mode are read with dark rules.
+2. **Palette variables** (`--zd_smoke64`, `--dot_white`): no role in the name,
+   so the build checks how every Zoho rule uses them. Used only as a
+   background → background role, and so on. Used both ways → left alone, and
+   each rule that paints straight from it gets its own override instead.
+3. **Per-variant component variables** (`--button_bg_color` differs per button
+   type): left to Zoho; their targets are themed.
+4. **Hard-coded colours**: Zoho's rich-text editor ships its CSS inside a
+   script (`ZohoDeskEditor.js`); the build extracts it and re-themes every
+   colour rule, falling back to Zoho's exact colour when MotionDesk is off.
+
+Email bodies: dark themes show them inverted (as Zoho's own dark mode does)
+with text/link colours pre-computed so they land exactly on the theme; light
+themes show them as sent; "view in light background" is respected.
+
+- `motiondesk.css` = Zoho variable mapping + `src/css/*.css` + one
+  `[data-motion-theme="id"]{--md-*}` block per theme (~0.9 KB each).
+  Switching theme only changes one attribute; nothing is loaded.
+- `content.js` runs at `document_start` in every frame and sets
+  `data-motion-theme`, `data-motion-anim` and `data-motion-compact` on `<html>`
+  from a localStorage cache first (no flash of Zoho's colours), then from
+  `chrome.storage.local`, and follows `storage.onChanged` live.
+- Shades (hover, pressed, elevated, soft accent, shadows) are computed in Rust
+  (`build-tool/src/tokens.rs`), not in the browser.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `motiondesk.toml` | Name, version, default theme, **Zoho hosts** (trim to your data centres) |
+| `motiondesk.local.toml` | *Optional, git-ignored.* Extra hosts for your own portals, e.g. a custom domain whose agent app runs at `https://support.example.com/agent` → `"support.example.com"` |
+| `selectors.toml` | The few element hooks the CSS needs, referenced as `@sel(section.name)` |
+| `zoho-map.toml` | Manual corrections to the automatic variable mapping |
+| `zoho/sources.txt` | Zoho stylesheet URLs the mapping is built from |
+| `src/css/` | Hand-written CSS (motion, scrollbars, focus, scoped fixes) |
+| `src/content.js`, `src/popup/`, `src/manifest.json` | Extension sources |
+| `build-tool/` | `motiondesk-build` |
+
+## Add a theme
+
+Drop a Motion theme file into `%APPDATA%\Motion\themes\my-theme.toml` (same
+format as `MotionShared/motion-theme/themes/*.toml`), rebuild, and reload the
+extension. Built-in and user themes appear in the popup automatically. A theme
+missing a token is skipped with a warning naming the field.
+
+## After a Zoho Desk update
+
+1. Something looks off → open DevTools on the element and check which
+   `var(--...)` paints it.
+2. **New/renamed Zoho variables** (most common): on the portal, run in the
+   DevTools console
+
+   ```js
+   copy([...document.styleSheets].map(s => s.href).filter(h => h && h.includes('zohocdn.com')).join('\n'))
+   ```
+
+   visiting the ticket list, a ticket, contacts and reports first (Zoho loads
+   CSS per module), paste the URLs into `zoho/sources.txt`, then
+   `cargo run -p motiondesk-build -- --fetch-zoho`.
+3. **A variable mapped to the wrong role**: pin it in `zoho-map.toml`
+   (`"--zdt_some_var" = "text-muted"`).
+   **An element Zoho paints with an inline `style=""`**: add a hook to
+   `selectors.toml` and a one-line `!important` rule in
+   `src/css/50-inline-fixes.css` (the only place `!important` is used, apart
+   from the logo).
+   **The editor changed**: update the `ZohoDeskEditor.js` URL (its version
+   folder, e.g. `EV5.5.1`) in `zoho/sources.txt`.
+4. **A structural hook moved**: fix the selector in `selectors.toml`. Unknown
+   `@sel(...)` names fail the build, so typos can't ship.
+
+Check which build a tab runs:
+`getComputedStyle(document.documentElement).getPropertyValue('--md-build')`.
+
+## Performance checklist
+
+- [ ] Build report: `content.js` under 2048 B, stylesheet size noted.
+- [ ] DevTools → Performance, reload the ticket list with the extension on and
+      off (popup → "Zoho default" still loads the CSS, so for "off" use an
+      `--inert` build or disable the extension): compare load, scripting,
+      style recalc and long tasks. Take 6+ runs; Zoho loads are bimodal
+      (cache/network), so compare medians.
+- [ ] Scroll a long ticket list with the FPS meter on: steady frame rate.
+- [ ] Switch themes from the popup: one style recalc, no layout, no long task.
+- [ ] Console: no errors or warnings from `chrome-extension://`.
+
+### Measured (test portal, Brave/Chromium, 1920×861 viewport, 2026-11-29)
+
+| What | Without | With MotionDesk |
+|---|---|---|
+| Full page load, median of 6 (DCL / load / FCP / LCP, ms) | 459 / 558 / 694 / 1016 | 338 / 451 / 556 / 764 |
+| Long-task time during load, median (ms) | 231 | 59 |
+
+Both load columns are inside the run-to-run noise (each condition has a fast
+~260 ms and a slow ~550 ms DCL cluster from Zoho's network/cache), so the
+result is "no measurable difference", not "faster".
+
+Isolated, on the live page (~1,000 elements):
+
+| What | Cost |
+|---|---|
+| Parse the whole stylesheet (194 KB) | 1.6 ms |
+| A full restyle (any root-level change) | 19.6 ms without, 19.5 ms with |
+| A change to one of Zoho's own variables | 12.1 → 19.2 ms (our overrides re-resolve) |
+| First application of a theme / a theme switch | ~28 ms / ~26 ms (one full restyle; inside the view transition, under the 50 ms long-task line) |
+| Scrolling 300 rows: median frame | 5.9 ms both (display refresh) |
+| Scrolling: frames over 33 ms (3 runs) | 64 without, 11 with (Zoho rasterising cloned rows; not caused by us) |
+| Console messages from the extension | none |
+
+## Motion
+
+All motion lives in `src/css/60-motion.css` and only applies when **both** the
+OS allows motion (`prefers-reduced-motion: no-preference`) **and** the popup's
+Animations switch is on (`data-motion-anim="on"`). Off means the selectors
+don't match at all: zero cost. Only `transform`, `opacity` and (for the theme
+reveal) a mask are animated.
+
+| Thing | Motion | Curve / time |
+|---|---|---|
+| Ticket rows | highlight pill fades + swells in, row lifts 2px, shadow fades in; selection cross-fades between rows | `--md-ease-pop` 280 ms / `--md-ease-out` 200 ms |
+| Buttons | lift 1px on hover, press to 95% | `--md-ease-out` 200 / 140 ms |
+| Dropdowns, menus, editor menus | fade + slide 12px + scale from 88%, growing out of the corner they're anchored to (`data-position`) | `--md-ease-pop` 280 ms |
+| Tooltips | fade + 4px rise | `--md-ease-out` 200 ms |
+| Side panels / backdrops / global search | slide 48px from the right / fade / drop 16px | pop 280 ms / out 200 ms |
+| Theme switch | circular reveal from the toolbar corner, 90px feathered edge (View Transitions API) | `--md-ease-in-out` 720 ms |
+
+`--md-ease-pop` is `cubic-bezier(0.33, 1.38, 0.65, 1.01)`, a least-squares fit
+of Motion's `ease_out_back` (c1 = 1.20158): max error 0.0012, 5.3% overshoot
+at t = 0.64. See `screenshots/ease-pop-fit.svg`.
+
+Zoho removes menus from the page the instant they close, so closing can't be
+animated without delaying Zoho's own code; MotionDesk doesn't do that.
+
+## Popup
+
+- Theme cards preview each theme in its own colours.
+- **Accent**: the theme accents as swatches plus any colour. The popup derives
+  hover / pressed / soft / focus-ring / readable text-on-accent (by WCAG
+  contrast) / the pre-inverted email link colour, stores them with the
+  setting, and the content script just applies them. Recomputed when the
+  theme changes (light and dark themes derive differently).
+- **Compact ticket list**: rows 70px → 52px (no content is clipped).
+- **Animations** on/off; the OS reduced-motion setting always wins.

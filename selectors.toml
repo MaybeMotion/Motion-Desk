@@ -1,0 +1,73 @@
+# Zoho Desk element hooks used by src/css/*.css as @sel(section.name).
+#
+# Most colours don't need selectors at all: they come from Zoho's own CSS
+# variables (see zoho-map.toml). These are for structure-level styling such
+# as motion, scrollbars and focus rings.
+#
+# Prefer data-id / data-selector-id / role / aria attributes. Zoho's
+# "zd_v2-<component>-<name>" classes are readable and fairly stable; hashed
+# ones (zd_v24af66c9aeb, mc22a33edb_*) are never used.
+#
+# After a Zoho update breaks something: inspect the element, update the
+# selector here, rebuild. Unknown names in the CSS fail the build.
+
+[app]
+# Zoho's root element; carries data-desk-mode / data-desk-theme.
+root = "[data-desk-mode]"
+# Top bar (a dark bar in Zoho's default look, a plain surface in Motion).
+topbar = "[data-id=\"topBandHeader\"]"
+# Zoho's logo: an SVG coloured by its own inline <style>.
+logo_paths = "[data-id=\"defaultDeskLogo\"] path"
+
+[list]
+# One row in any module list (tickets, contacts, accounts ...).
+row = "[role=\"listitem\"][data-id^=\"table_\"]"
+
+[ticket]
+# Body of an email/comment in the conversation thread.
+content = ".zd_v2-richtextcontent-thrdPlain"
+# Wrapper Zoho marks when it inverts email bodies in its own dark mode.
+content_inverted = ".zd_v2-richtextcontent-invert"
+# Wrapper when the agent picks "view in light background" (keep Zoho's look).
+content_light_bg = ".zd_v2-richtextcontent-whiteBg"
+
+[editor]
+# The reply/comment editor's iframe body (also used by the KB editor).
+body = "body[contenteditable=\"true\"][role=\"textbox\"]"
+
+[social]
+# Social "getting started" page container; Zoho's script paints it inline.
+onboarding = ".zd_v2-socialmodulecontainer-clrf8"
+
+[motion]
+# Zoho's popup layer for dropdowns/menus: inserted on open, removed on close.
+# data-box-direction (top/bottom/left/right) and data-position (bottomStart,
+# topEnd ...) say where it opens; it is placed with top/left, not transform.
+dropdown = ".zd_v2-dropboxelement-main[data-box-direction]"
+dropdown_panel = ".zd_v2-dropboxelement-subContainer"
+# Editor menus (font size, insert ...) and the generic popover.
+editor_dropdown = [".zde_dd_popup", ".KB_Editor_common_DropDown"]
+popover = ".zd_v2-popover-popup"
+tooltip = ".zd_v2-tooltip-tooltipcont"
+# Side panels and modal backdrops.
+drawer = ".zd_v2-drawer-container"
+backdrop = ".zd_v2-freezelayer-container"
+search = ".zd_v2-globalsearch-container"
+# Zoho's React buttons.
+button = "button.zdr_button_tag"
+# List rows: hover / selected state classes (backgrounds painted by Zoho).
+row_hover = ".zd_v2-listlayout-listHover"
+row_active = ".zd_v2-listlayout-active"
+
+[compact]
+# Inner row of the classic list layout: min-height 70px, padding-block 13px.
+row_inner = ".zd_v2-listlayout-classic .zd_v2-listlayout-innerContainer"
+
+[pages]
+# A list page (tickets, contacts, accounts ...): mounted fresh on module switch.
+list_page = ".zd_v2-listpagelayout-container"
+# Each list row sits in its own wrapper inside this list (for the wave stagger).
+row_wrapper = "[role=\"list\"] > *"
+# Opening a ticket mounts the conversation thread and the side-panel tab content.
+ticket_thread = ".zd_v2-conversationlist-listContainer"
+ticket_panel = ".zd_v2-tabcontent-container[role=\"tabpanel\"]"

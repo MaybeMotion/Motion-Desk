@@ -1,0 +1,94 @@
+/* Popup in the Motion style. Colours are the same --md-* tokens the Zoho
+   theme uses, so every card previews its theme for free. */
+html { background: var(--md-bg); }
+body {
+  margin: 0;
+  width: 340px;
+  padding: 14px 14px 12px;
+  font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  color: var(--md-text);
+  background: var(--md-bg);
+  transition: background-color var(--md-dur) var(--md-ease-out), color var(--md-dur) var(--md-ease-out);
+}
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.logo {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: radial-gradient(circle at 50% 50%, var(--md-accent) 0 38%, transparent 62%), var(--md-surface);
+}
+h1 { font-size: 15px; font-weight: 600; margin: 0; flex: 1; }
+h2 { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--md-text-faint); margin: 0 0 8px; }
+button { font: inherit; color: inherit; }
+.ghost {
+  border: 1px solid var(--md-border); background: transparent; border-radius: 999px;
+  padding: 3px 10px; color: var(--md-text-muted); cursor: pointer;
+  transition: background-color var(--md-dur) var(--md-ease-out), transform var(--md-dur-fast) var(--md-ease-out);
+}
+.ghost:hover { background: var(--md-hover); }
+.ghost[aria-pressed="true"] { background: var(--md-accent); color: var(--md-on-accent); border-color: transparent; }
+
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.card {
+  display: flex; flex-direction: column; gap: 6px; padding: 6px; cursor: pointer;
+  border: 1px solid var(--md-border); border-radius: var(--md-radius-sm);
+  background: var(--md-bg); color: var(--md-text); text-align: left;
+  transition: transform var(--md-dur) var(--md-ease-out), border-color var(--md-dur) var(--md-ease-out);
+}
+.card:hover { transform: translateY(-2px); }
+.card:active { transform: scale(.96); transition-duration: var(--md-dur-fast); }
+.card[aria-checked="true"] { border-color: var(--md-accent); box-shadow: 0 0 0 1px var(--md-accent); }
+.name { font-size: 12px; padding: 0 2px; }
+
+/* Mini preview: top bar, left nav, three rows (one selected), a button. */
+.mini {
+  position: relative; display: block; height: 52px; border-radius: var(--md-radius-xs);
+  background: var(--md-bg); overflow: hidden; outline: 1px solid var(--md-border); outline-offset: -1px;
+}
+.mini i { position: absolute; display: block; }
+.mini .bar { left: 0; right: 0; top: 0; height: 9px; background: var(--md-surface); }
+.mini .nav { left: 0; top: 9px; bottom: 0; width: 14px; background: var(--md-surface); opacity: .7; }
+.mini .r { left: 19px; right: 6px; height: 7px; border-radius: 3px; background: var(--md-hover); }
+.mini .r:nth-of-type(3) { top: 14px; }
+.mini .r:nth-of-type(4) { top: 25px; }
+.mini .r:nth-of-type(5) { top: 36px; }
+.mini .r.sel { background: var(--md-sel); box-shadow: inset 2px 0 var(--md-accent); }
+.mini .btn { right: 6px; bottom: 4px; width: 16px; height: 5px; border-radius: 3px; background: var(--md-accent); top: auto; }
+
+.opts { margin-top: 12px; border-top: 1px solid var(--md-border); padding-top: 6px; }
+.row { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px; cursor: pointer; }
+/* Switch */
+.row input {
+  appearance: none; width: 34px; height: 20px; margin: 0; border-radius: 999px; cursor: pointer;
+  background: var(--md-pressed); position: relative;
+  transition: background-color var(--md-dur) var(--md-ease-out);
+}
+.row input::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--md-text-muted);
+  transition: transform var(--md-dur) var(--md-ease-pop), background-color var(--md-dur) var(--md-ease-out);
+}
+.row input:checked { background: var(--md-accent); }
+.row input:checked::after { transform: translateX(14px); background: var(--md-on-accent); }
+.note { margin: 10px 2px 0; font-size: 11px; color: var(--md-text-faint); }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px; color: var(--md-text-muted); }
+
+[data-motion-anim="off"] *, [data-motion-anim="off"] *::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }
+
+/* Accent */
+.accent { margin-top: 12px; }
+.accent-head { display: flex; align-items: baseline; justify-content: space-between; }
+.link { border: 0; background: none; padding: 0; color: var(--md-accent); font-size: 11px; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch {
+  position: relative; width: 22px; height: 22px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 0; background: var(--c);
+  box-shadow: 0 0 0 1px var(--md-border);
+  transition: transform var(--md-dur) var(--md-ease-pop), box-shadow var(--md-dur) var(--md-ease-out);
+}
+.swatch:hover { transform: scale(1.12); }
+.swatch:active { transform: scale(0.92); transition-duration: var(--md-dur-fast); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--md-bg), 0 0 0 4px var(--c); }
+/* Custom: a rainbow ring around the native colour input. */
+.swatch.custom { background: conic-gradient(from 90deg, #ff5c6c, #ffb347, #3dd68c, #19a7ad, #5b45f5, #c45cff, #ff5c6c); overflow: hidden; }
+.swatch.custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }

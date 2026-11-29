@@ -1,0 +1,38 @@
+# Corrections to the automatic Zoho-variable -> Motion-token mapping.
+#
+# The build reads Zoho's stylesheets (zoho/css), resolves every colour
+# variable and classifies it from its name and colour. When something comes
+# out wrong, pin it here. Roles: bg surface surface-hover elevated input hover
+# pressed text text-muted text-faint accent accent-hover accent-pressed
+# accent-soft accent-ring on-accent sel sel-hover sel-text sel-text-muted
+# border border-strong danger danger-soft success success-soft glass scroll
+# scroll-hover tooltip tooltip-text, or "keep" to leave Zoho's colour.
+
+# Substring of the variable name -> role (checked before the automatic rules).
+[contains]
+"_colorcoding_" = "keep"      # user-chosen colour tags keep their meaning
+"_wms_" = "keep"              # Zoho Cliq chat bar has its own theme
+
+# Exact variable name -> role.
+[force]
+# Unchecked checkbox/radio outlines must stay clearly visible in every theme.
+"--zdt_checkbox_default_stroke_border" = "text-faint"
+"--hct_checkbox_default_stroke_border" = "text-faint"
+"--zdt_radio_default_stroke" = "text-faint"
+"--hct_radio_default_stroke" = "text-faint"
+# Checkbox/radio fill sits inside rows and cards: use the input colour.
+"--zdt_checkbox_default_bg" = "input"
+"--zdt_radio_default_bg" = "input"
+# The current view / module in the left nav must stand out clearly in every
+# theme (a theme's subtle selection tint can vanish on the sidebar surface):
+# an accent-tinted fill plus a solid accent indicator, which also follow a
+# custom accent colour.
+"--zdt_lhs_allviews_selected_bg" = "accent-soft"
+"--zd_lhs_item_selected" = "accent-soft"
+"--zd_im_lhs_sub_menu_selected_bg" = "accent-soft"
+"--zdt_lhs_active_border" = "accent"
+# Two-tone icons (side-panel tabs ...): the translucent light-grey fill part
+# would glow on dark themes; give it a soft theme fill under the stroke.
+"--zdt_twotoneIcon_primary_bg" = "pressed"
+"--zdt_twotoneIcon_secondary_bg" = "pressed"
+"--zdt_twotoneIcon_secondary_border" = "text-muted"

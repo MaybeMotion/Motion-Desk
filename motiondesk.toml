@@ -1,0 +1,28 @@
+# MotionDesk build configuration.
+
+[extension]
+name = "MotionDesk"
+version = "0.1.0"
+description = "Motion themes and animations for the Zoho Desk agent app."
+# Theme used until one is picked in the popup (a motion-theme id).
+default_theme = "midnight"
+
+[hosts]
+# Zoho Desk data centres. Trim this list to the ones you use; each line adds
+# itself to the extension's site access.
+domains = [
+    "desk.zoho.com",      # US
+    "desk.zoho.eu",       # EU
+    "desk.zoho.uk",       # UK
+    "desk.zoho.in",       # India
+    "desk.zoho.com.au",   # Australia
+    "desk.zoho.jp",       # Japan
+    "desk.zoho.com.cn",   # China
+    "desk.zohocloud.ca",  # Canada (Zoho's Canadian DC uses zohocloud.ca)
+    "desk.zoho.ca",       # Canada (alternate)
+    "desk.zoho.sa",       # Saudi Arabia
+]
+# Paths the theme runs on: the agent app (/agent) and the older agent screens
+# Zoho still embeds as iframes, e.g. Knowledge Base (/support/<org>/...).
+# Customer-facing help centres (/portal) are not included.
+paths = ["/agent/*", "/support/*"]

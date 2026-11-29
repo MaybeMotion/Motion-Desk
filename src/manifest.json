@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "__NAME__",
+  "version": "__VERSION__",
+  "description": "__DESCRIPTION__",
+  "permissions": ["storage"],
+  "host_permissions": "__HOST_PERMISSIONS__",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "__NAME__",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "content_scripts": [
+    {
+      "matches": "__MATCHES__",
+      "css": ["motiondesk.css"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

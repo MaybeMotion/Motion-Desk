@@ -1,0 +1,154 @@
+/* Motion. Everything here is gated twice:
+     - prefers-reduced-motion: no preference (the OS setting), and
+     - [data-motion-anim="on"] (the popup's Animations switch).
+   With either off, none of these selectors match: zero cost.
+   Only transform, opacity and (for the theme reveal) a mask are animated:
+   all compositor-friendly, no layout, no box-shadow/filter animation. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+/* ---------------------------------------------------------------- rows
+   Zoho paints row hover/selected backgrounds instantly. With motion on, the
+   row's own background is cleared and a soft pill (::before) fades and
+   swells in instead; moving the selection cross-fades between rows. The
+   row lifts slightly, with a shadow that fades in (opacity only). */
+:where([data-motion-anim="on"]) @sel(list.row)::before,
+:where([data-motion-anim="on"]) @sel(list.row)::after {
+  content: "";
+  position: absolute;
+  inset: 3px 8px;
+  border-radius: var(--md-radius-sm);
+  pointer-events: none;
+  opacity: 0;
+}
+:where([data-motion-anim="on"]) @sel(list.row)::before {
+  background: var(--md-hover);
+  transform: scale(0.97, 0.8);
+  transition: opacity var(--md-dur) var(--md-ease-out), transform var(--md-dur-open) var(--md-ease-pop),
+    background-color var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]) @sel(list.row)::after {
+  box-shadow: var(--md-shadow-sm);
+  transition: opacity var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]) @sel(list.row) {
+  transition: transform var(--md-dur) var(--md-ease-out);
+}
+/* Zoho's row backgrounds are unlayered class rules: :not(#\9) outranks them. */
+:where([data-motion-anim="on"]) @sel(motion.row_hover):hover:not(#\9),
+:where([data-motion-anim="on"]) @sel(motion.row_active):not(#\9) {
+  background-color: transparent;
+}
+:where([data-motion-anim="on"]) @sel(list.row):hover {
+  transform: translateY(-2px);
+}
+:where([data-motion-anim="on"]) @sel(list.row):hover::before,
+:where([data-motion-anim="on"]) @sel(list.row):hover::after,
+:where([data-motion-anim="on"]) @sel(motion.row_active)::before {
+  opacity: 1;
+  transform: none;
+}
+:where([data-motion-anim="on"]) @sel(motion.row_active)::before {
+  background: var(--md-sel);
+}
+
+/* ------------------------------------------------------------- buttons
+   Gentle lift on hover, soft press. */
+:where([data-motion-anim="on"]) :where(@sel(motion.button)) {
+  transition: transform var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]) :where(@sel(motion.button)):not(:disabled):hover {
+  transform: translateY(-1px);
+}
+:where([data-motion-anim="on"]) :where(@sel(motion.button)):not(:disabled):active {
+  transform: translateY(0) scale(0.95);
+  transition-duration: var(--md-dur-fast);
+}
+
+/* --------------------------------------------- dropdowns, menus, popups
+   Zoho inserts the popup when it opens, so a keyframe plays on arrival. It
+   swells out of the corner it is anchored to (data-position) and slides in
+   from the side it opens towards (data-box-direction), with the Motion
+   ease_out_back overshoot. Zoho removes popups at once on close, so there is
+   no exit to animate without delaying Zoho's own code. */
+@keyframes md-pop-in {
+  from { opacity: 0; transform: translate(var(--md-from-x, 0), var(--md-from-y, -12px)) scale(0.88); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes md-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+:where([data-motion-anim="on"]) @sel(motion.dropdown) :where(@sel(motion.dropdown_panel)) {
+  animation: md-pop-in var(--md-dur-open) var(--md-ease-pop) both;
+  transform-origin: top left;
+}
+:where([data-motion-anim="on"]) :where([data-box-direction="top"]) :where(@sel(motion.dropdown_panel)) { --md-from-y: 12px; transform-origin: bottom left; }
+:where([data-motion-anim="on"]) :where([data-box-direction="left"]) :where(@sel(motion.dropdown_panel)) { --md-from-x: 12px; --md-from-y: 0; transform-origin: top right; }
+:where([data-motion-anim="on"]) :where([data-box-direction="right"]) :where(@sel(motion.dropdown_panel)) { --md-from-x: -12px; --md-from-y: 0; transform-origin: top left; }
+:where([data-motion-anim="on"]) :where([data-position$="End"]) :where(@sel(motion.dropdown_panel)) { transform-origin: top right; }
+:where([data-motion-anim="on"]) :where([data-position$="Mid"]) :where(@sel(motion.dropdown_panel)) { transform-origin: top center; }
+:where([data-motion-anim="on"]) :where([data-box-direction="top"][data-position$="End"]) :where(@sel(motion.dropdown_panel)) { transform-origin: bottom right; }
+
+:where([data-motion-anim="on"]) :where(@sel(motion.editor_dropdown), @sel(motion.popover)) {
+  animation: md-pop-in var(--md-dur-open) var(--md-ease-pop) both;
+  transform-origin: top left;
+}
+
+/* Tooltips: quick fade with a small rise. */
+@keyframes md-tip-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+:where([data-motion-anim="on"]) :where(@sel(motion.tooltip)) {
+  animation: md-tip-in var(--md-dur) var(--md-ease-out) both;
+}
+
+/* Side panels slide in from the right; modal backdrops fade. */
+@keyframes md-drawer-in {
+  from { opacity: 0; transform: translateX(48px); }
+  to   { opacity: 1; transform: none; }
+}
+:where([data-motion-anim="on"]) :where(@sel(motion.drawer)) {
+  animation: md-drawer-in var(--md-dur-open) var(--md-ease-pop) both;
+}
+:where([data-motion-anim="on"]) :where(@sel(motion.backdrop)) {
+  animation: md-fade-in var(--md-dur) var(--md-ease-out) both;
+}
+
+/* Global search drops down from the top bar. */
+@keyframes md-drop-in {
+  from { opacity: 0; transform: translateY(-16px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+:where([data-motion-anim="on"]) :where(@sel(motion.search)) {
+  animation: md-drop-in var(--md-dur-open) var(--md-ease-pop) both;
+}
+
+/* ----------------------------------------------------- theme switch
+   content.js wraps the theme change in document.startViewTransition(); the
+   new theme is revealed by a growing circle from the top-right corner (where
+   the MotionDesk toolbar button is), with a 90px feathered edge. */
+@property --md-reveal {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes md-reveal {
+  from { --md-reveal: 0px; }
+  /* Window diagonal plus the feather: the circle clears the far corner just
+     as the animation ends, so all 720 ms are visible. */
+  to   { --md-reveal: calc(hypot(100vw, 100vh) + 90px); }
+}
+:root[data-motion-anim="on"]::view-transition-old(root),
+:root[data-motion-anim="on"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-motion-anim="on"]::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 calc(var(--md-reveal) - 90px), transparent var(--md-reveal));
+  mask-image: radial-gradient(circle at 100% 0%, #000 calc(var(--md-reveal) - 90px), transparent var(--md-reveal));
+  animation: md-reveal 720ms var(--md-ease-in-out) both;
+}
+
+} /* prefers-reduced-motion */

@@ -1,0 +1,38 @@
+/* Popup → Font. Zoho draws nearly all text through three font-family
+   variables, declared (inside its cascade layers) on its app roots; these
+   unlayered rules replace them. Each choice is a font Windows ships with
+   named weights, so semibold/bold text keeps its weight; other systems fall
+   back to their UI font. "Zoho" (no attribute) leaves Zoho's font alone. */
+:where([data-motion-font="segoe"]) :where(@sel(fonts.roots)) {
+  --zd_light: "Segoe UI Light", "Segoe UI", system-ui, sans-serif;
+  --zd_regular: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --zd_semibold: "Segoe UI Semibold", "Segoe UI Variable Text Semibold", system-ui, sans-serif;
+  --zd_bold: "Segoe UI Bold", "Segoe UI Semibold", system-ui, sans-serif;
+}
+:where([data-motion-font="bahnschrift"]) :where(@sel(fonts.roots)) {
+  --zd_light: "Bahnschrift Light", "Bahnschrift", system-ui, sans-serif;
+  --zd_regular: "Bahnschrift", system-ui, sans-serif;
+  --zd_semibold: "Bahnschrift SemiBold", "Bahnschrift", system-ui, sans-serif;
+  --zd_bold: "Bahnschrift Bold", "Bahnschrift SemiBold", system-ui, sans-serif;
+}
+:where([data-motion-font="sitka"]) :where(@sel(fonts.roots)) {
+  --zd_light: "Sitka Text", Georgia, serif;
+  --zd_regular: "Sitka Text", Georgia, serif;
+  --zd_semibold: "Sitka Text Semibold", "Sitka Text", Georgia, serif;
+  --zd_bold: "Sitka Text Bold", "Sitka Text Semibold", Georgia, serif;
+}
+:where([data-motion-font="cascadia"]) :where(@sel(fonts.roots)) {
+  --zd_light: "Cascadia Mono Light", "Cascadia Mono", Consolas, monospace;
+  --zd_regular: "Cascadia Mono", Consolas, monospace;
+  --zd_semibold: "Cascadia Mono SemiBold", "Cascadia Mono", Consolas, monospace;
+  --zd_bold: "Cascadia Mono Bold", "Cascadia Mono SemiBold", Consolas, monospace;
+}
+
+/* Zoho's current UI uses one family variable that its script writes inline on
+   <body> (style="--zd-font-family: ZohoPuvi"), with weights set separately.
+   Inline styles can only be overridden with !important. All four families
+   below have real weights (variable fonts or full families on Windows). */
+:where([data-motion-font="segoe"]) body { --zd-font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important; }
+:where([data-motion-font="bahnschrift"]) body { --zd-font-family: "Bahnschrift", system-ui, sans-serif !important; }
+:where([data-motion-font="sitka"]) body { --zd-font-family: "Sitka Text", Georgia, serif !important; }
+:where([data-motion-font="cascadia"]) body { --zd-font-family: "Cascadia Mono", Consolas, monospace !important; }

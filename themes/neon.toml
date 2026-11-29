@@ -1,0 +1,23 @@
+# Neon - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Neon"
+mode = "dark"
+
+[colors]
+background           = "#0B0A10"
+surface              = "#17151F"
+text                 = "#F4F1FF"
+text_muted           = "#ADA6C7"
+text_faint           = "#7F789B"
+accent               = "#FF2E97"
+on_accent            = "#16030C"
+selection            = "#FF2E9728"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#F7B9D8"
+border               = "#FFFFFF16"
+danger               = "#FF4E5E"
+success              = "#39F0B0"
+
+[style]
+corner_radius = 10
+glass_opacity = 0.7
+shadow        = 0.65

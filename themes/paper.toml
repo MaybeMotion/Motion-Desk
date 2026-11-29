@@ -1,0 +1,23 @@
+# Paper - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Paper"
+mode = "light"
+
+[colors]
+background           = "#FBF8F2"
+surface              = "#EFE9DD"
+text                 = "#22201C"
+text_muted           = "#5E584E"
+text_faint           = "#8E877B"
+accent               = "#2D5BD7"
+on_accent            = "#FFFFFF"
+selection            = "#2D5BD71C"
+selection_text       = "#22201C"
+selection_text_muted = "#4F4A42"
+border               = "#0000001A"
+danger               = "#C9333F"
+success              = "#1F8A4C"
+
+[style]
+corner_radius = 10
+glass_opacity = 0.85
+shadow        = 0.3

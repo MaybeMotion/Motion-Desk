@@ -1,0 +1,23 @@
+# Sand - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Sand"
+mode = "light"
+
+[colors]
+background           = "#FAF6EF"
+surface              = "#EEE4D3"
+text                 = "#2A2219"
+text_muted           = "#675A49"
+text_faint           = "#988A76"
+accent               = "#B8562E"
+on_accent            = "#FFFFFF"
+selection            = "#B8562E1C"
+selection_text       = "#2A2219"
+selection_text_muted = "#5F5242"
+border               = "#0000001A"
+danger               = "#C0303B"
+success              = "#2D8547"
+
+[style]
+corner_radius = 12
+glass_opacity = 0.84
+shadow        = 0.3

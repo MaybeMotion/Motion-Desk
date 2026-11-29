@@ -1,0 +1,23 @@
+# Citrus - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Citrus"
+mode = "light"
+
+[colors]
+background           = "#FFFBF4"
+surface              = "#FCEBD3"
+text                 = "#24180B"
+text_muted           = "#6A543B"
+text_faint           = "#9C8466"
+accent               = "#B85500"
+on_accent            = "#FFFFFF"
+selection            = "#B855001F"
+selection_text       = "#24180B"
+selection_text_muted = "#5E4A33"
+border               = "#0000001A"
+danger               = "#C7303A"
+success              = "#2A8A3F"
+
+[style]
+corner_radius = 14
+glass_opacity = 0.82
+shadow        = 0.32

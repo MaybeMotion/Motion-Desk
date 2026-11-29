@@ -1,73 +1,44 @@
 /* Page and view transitions. Zoho is a single-page app: switching module or
    view, or opening a ticket, mounts fresh containers. A keyframe animation
    plays on each as it arrives, so no script watches the page. fill-mode is
-   "backwards": once finished, no transform is left behind (no lingering
-   stacking context or containing block for Zoho's popups).
+   "backwards": once finished, no transform or mask is left behind (no
+   lingering stacking context, containing block or mask paint).
 
-   Styles (popup → Transitions), via data-motion-trans on <html>:
-     slide (default)  pages rise, tickets swipe in from the right, rows wave
-     fade             cross-fade only
-     zoom             gentle scale-up
-     circle           a soft feathered iris opens over the new content
+   Each style (popup → Transitions, data-motion-trans on <html>) only picks
+   which keyframes and curves the shared rules below use:
+
+     slide    content rises, tickets swipe in from the right, rows wave
+     fade     cross-fades
+     zoom     gentle scale-up
+     circle   a soft feathered iris opens over the new content
+     wipe     a soft-edged swipe from the left
+     wave     a soft ocean-wave edge washes down from the top, drifting sideways
+     split    opens from the centre outwards
+     tilt     a 3D tilt down into place
+     spring   a bouncy pop-in
+     random   content.js picks one of the above on each page load
+
+   Masks: only mask-size / mask-position animate (gradients don't interpolate
+   in Chrome); every mask property lives inside the keyframes.
    Gated like all motion: OS reduced-motion + the Animations switch. */
 
 @media (prefers-reduced-motion: no-preference) {
 
+/* ---- Keyframes -------------------------------------------------------------- */
 @keyframes md-page-in   { from { opacity: 0; transform: translateY(18px); } }
 @keyframes md-ticket-in { from { opacity: 0; transform: translateX(36px); } }
 @keyframes md-panel-in  { from { opacity: 0; transform: translateX(20px); } }
 @keyframes md-row-in    { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+@keyframes md-row-left  { from { opacity: 0; transform: translateX(-18px); } }
+@keyframes md-row-rise  { from { opacity: 0; transform: translateY(26px); } }
 @keyframes md-fade      { from { opacity: 0; } }
 @keyframes md-zoom-in   { from { opacity: 0; transform: scale(0.965); } }
+@keyframes md-tilt-in   { from { opacity: 0; transform: perspective(1400px) rotateX(9deg) translateY(14px); } }
+@keyframes md-row-tilt  { from { opacity: 0; transform: perspective(900px) rotateX(-28deg); } }
+@keyframes md-spring-in { from { opacity: 0; transform: scale(0.9) translateY(10px); } }
+@keyframes md-row-spring { from { opacity: 0; transform: scale(0.94); } }
 
-
-/* ---- Slide (default) ---------------------------------------------------- */
-:where([data-motion-anim="on"]:not([data-motion-trans="fade"], [data-motion-trans="zoom"], [data-motion-trans="circle"])) {
-  & :where(@sel(pages.list_page)) {
-    animation: md-page-in var(--md-dur-page) var(--md-ease-out) backwards;
-  }
-  & :where(@sel(pages.ticket_thread)) {
-    animation: md-ticket-in var(--md-dur-page) var(--md-ease-pop) backwards;
-  }
-  & :where(@sel(pages.ticket_panel)) {
-    animation: md-panel-in var(--md-dur-page) var(--md-ease-pop) calc(70ms * var(--md-speed)) backwards;
-  }
-  & :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)) {
-    animation: md-row-in var(--md-dur-open) var(--md-ease-pop) calc(var(--md-i, 0) * 32ms * var(--md-speed) + 60ms) backwards;
-  }
-}
-
-/* ---- Fade ------------------------------------------------------------------ */
-:where([data-motion-anim="on"][data-motion-trans="fade"]) {
-  & :where(@sel(pages.list_page), @sel(pages.ticket_thread), @sel(pages.ticket_panel)) {
-    animation: md-fade var(--md-dur-page) var(--md-ease-out) backwards;
-  }
-  & :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)) {
-    animation: md-fade var(--md-dur-open) var(--md-ease-out) calc(var(--md-i, 0) * 24ms * var(--md-speed)) backwards;
-  }
-}
-
-/* ---- Zoom ------------------------------------------------------------------ */
-:where([data-motion-anim="on"][data-motion-trans="zoom"]) {
-  & :where(@sel(pages.list_page), @sel(pages.ticket_thread)) {
-    animation: md-zoom-in var(--md-dur-page) var(--md-ease-pop) backwards;
-    transform-origin: 50% 30%;
-  }
-  & :where(@sel(pages.ticket_panel)) {
-    animation: md-zoom-in var(--md-dur-page) var(--md-ease-pop) calc(70ms * var(--md-speed)) backwards;
-  }
-  & :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)) {
-    animation: md-zoom-in var(--md-dur-open) var(--md-ease-pop) calc(var(--md-i, 0) * 28ms * var(--md-speed)) backwards;
-  }
-}
-
-/* ---- Circle ----------------------------------------------------------------
-   A soft iris opens over new content: lists from the top-left (by the nav),
-   tickets from the middle of their left edge (where the ticket was clicked).
-   The mask is a radial gradient whose outer quarter fades (feathered edge);
-   only mask-size animates (gradients themselves don't interpolate), and every
-   mask property lives inside the keyframes, so nothing is left to paint once
-   the animation ends. */
+/* Iris (circle): a radial gradient whose outer quarter fades. */
 @keyframes md-iris-list {
   from { -webkit-mask-image: radial-gradient(circle farthest-corner at 0% 0%, #000 75%, transparent 100%); mask-image: radial-gradient(circle farthest-corner at 0% 0%, #000 75%, transparent 100%);
          -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0;
@@ -84,21 +55,115 @@
          -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 50%; mask-position: 0 50%;
          -webkit-mask-size: 300% 300%; mask-size: 300% 300%; opacity: 1; }
 }
+/* Wipe: a left-to-right gradient whose last fifth fades (soft edge). */
+@keyframes md-wipe {
+  from { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0;
+         -webkit-mask-size: 0% 100%; mask-size: 0% 100%; }
+  to   { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0;
+         -webkit-mask-size: 125% 100%; mask-size: 125% 100%; }
+}
+/* Split: opens from the centre, both edges soft. */
+@keyframes md-split {
+  from { -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 50% 0; mask-position: 50% 0;
+         -webkit-mask-size: 0% 100%; mask-size: 0% 100%; opacity: 0.7; }
+  to   { -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 50% 0; mask-position: 50% 0;
+         -webkit-mask-size: 145% 100%; mask-size: 145% 100%; opacity: 1; }
+}
+/* Wave: a soft (pre-blurred) wavy edge, twice the element tall, slides down from
+   above while drifting sideways, so the edge reads as moving water. */
+@keyframes md-wave {
+  from { -webkit-mask-image: var(--md-wave-svg); mask-image: var(--md-wave-svg);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+         -webkit-mask-size: 200% 200%; mask-size: 200% 200%; -webkit-mask-position: 0% 100%; mask-position: 0% 100%; }
+  to   { -webkit-mask-image: var(--md-wave-svg); mask-image: var(--md-wave-svg);
+         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+         -webkit-mask-size: 200% 200%; mask-size: 200% 200%; -webkit-mask-position: 100% 0%; mask-position: 100% 0%; }
+}
+:where([data-motion-anim="on"]) {
+  --md-wave-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' fill='%23fff' d='M-20 200 Q30 168 80 200 T180 200 T280 200 T380 200 T480 200 V-30 H-20Z'/%3E%3C/svg%3E");
+}
+
+/* ---- What each style uses ------------------------------------------------------
+   --md-kf-*: keyframes for the list content, the ticket thread, the ticket's
+   side panel and the rows; --md-ease-*: their curves; --md-view-len scales
+   the content duration; --md-row-step is the wave spacing. */
+:where([data-motion-anim="on"]) {
+  --md-kf-view: md-page-in; --md-kf-ticket: md-ticket-in; --md-kf-panel: md-panel-in; --md-kf-row: md-row-in;
+  --md-ease-view: var(--md-ease-out); --md-ease-ticket: var(--md-ease-pop); --md-ease-row: var(--md-ease-pop);
+  --md-view-len: 1; --md-row-step: 32ms; --md-row-base: 60ms;
+}
+:where([data-motion-anim="on"][data-motion-trans="fade"]) {
+  --md-kf-view: md-fade; --md-kf-ticket: md-fade; --md-kf-panel: md-fade; --md-kf-row: md-fade;
+  --md-ease-ticket: var(--md-ease-out); --md-ease-row: var(--md-ease-out); --md-row-step: 24ms; --md-row-base: 0ms;
+}
+:where([data-motion-anim="on"][data-motion-trans="zoom"]) {
+  --md-kf-view: md-zoom-in; --md-kf-ticket: md-zoom-in; --md-kf-panel: md-zoom-in; --md-kf-row: md-zoom-in;
+  --md-ease-view: var(--md-ease-pop); --md-row-step: 28ms; --md-row-base: 0ms;
+}
 :where([data-motion-anim="on"][data-motion-trans="circle"]) {
-  & :where(@sel(pages.list_page)) {
-    animation: md-iris-list calc(var(--md-dur-page) * 1.6) var(--md-ease-in-out) backwards;
-  }
-  & :where(@sel(pages.ticket_thread), @sel(pages.ticket_panel)) {
-    animation: md-iris-ticket calc(var(--md-dur-page) * 1.6) var(--md-ease-in-out) backwards;
-  }
-  & :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)) {
-    animation: md-fade var(--md-dur-open) var(--md-ease-out) calc(var(--md-i, 0) * 24ms * var(--md-speed) + 120ms) backwards;
-  }
+  --md-kf-view: md-iris-list; --md-kf-ticket: md-iris-ticket; --md-kf-panel: md-iris-ticket; --md-kf-row: md-fade;
+  --md-ease-view: var(--md-ease-in-out); --md-ease-ticket: var(--md-ease-in-out); --md-ease-row: var(--md-ease-out);
+  --md-view-len: 1.6; --md-row-step: 24ms; --md-row-base: 120ms;
+}
+:where([data-motion-anim="on"][data-motion-trans="wipe"]) {
+  --md-kf-view: md-wipe; --md-kf-ticket: md-wipe; --md-kf-panel: md-wipe; --md-kf-row: md-row-left;
+  --md-ease-view: var(--md-ease-in-out); --md-ease-ticket: var(--md-ease-in-out); --md-ease-row: var(--md-ease-out);
+  --md-view-len: 1.5; --md-row-step: 26ms; --md-row-base: 90ms;
+}
+:where([data-motion-anim="on"][data-motion-trans="wave"]) {
+  --md-kf-view: md-wave; --md-kf-ticket: md-wave; --md-kf-panel: md-wave; --md-kf-row: md-row-in;
+  --md-ease-view: var(--md-ease-in-out); --md-ease-ticket: var(--md-ease-in-out); --md-ease-row: var(--md-ease-pop);
+  --md-view-len: 1.8; --md-row-step: 40ms; --md-row-base: 140ms;
+}
+:where([data-motion-anim="on"][data-motion-trans="split"]) {
+  --md-kf-view: md-split; --md-kf-ticket: md-split; --md-kf-panel: md-split; --md-kf-row: md-fade;
+  --md-ease-view: var(--md-ease-in-out); --md-ease-ticket: var(--md-ease-in-out); --md-ease-row: var(--md-ease-out);
+  --md-view-len: 1.5; --md-row-step: 22ms; --md-row-base: 120ms;
+}
+:where([data-motion-anim="on"][data-motion-trans="tilt"]) {
+  --md-kf-view: md-tilt-in; --md-kf-ticket: md-tilt-in; --md-kf-panel: md-tilt-in; --md-kf-row: md-row-tilt;
+  --md-ease-view: var(--md-ease-pop); --md-view-len: 1.25; --md-row-step: 36ms;
+}
+:where([data-motion-anim="on"][data-motion-trans="spring"]) {
+  --md-kf-view: md-spring-in; --md-kf-ticket: md-spring-in; --md-kf-panel: md-spring-in; --md-kf-row: md-row-spring;
+  /* A livelier overshoot than ease_out_back, for this style only. */
+  --md-ease-view: cubic-bezier(0.28, 1.7, 0.5, 1); --md-ease-ticket: cubic-bezier(0.28, 1.7, 0.5, 1); --md-ease-row: cubic-bezier(0.3, 1.9, 0.5, 1);
+  --md-view-len: 1.2; --md-row-step: 34ms;
+}
+
+/* ---- Where they play ------------------------------------------------------------
+   The list's content area carries the effect: it is rebuilt both on page load
+   and on every view switch. The page frame around it just fades. */
+:where([data-motion-anim="on"]) :where(@sel(pages.view_content)) {
+  animation: var(--md-kf-view) calc(var(--md-dur-page) * var(--md-view-len)) var(--md-ease-view) backwards;
+  transform-origin: 50% 0;
+}
+:where([data-motion-anim="on"]) :where(@sel(pages.ticket_thread)) {
+  animation: var(--md-kf-ticket) calc(var(--md-dur-page) * var(--md-view-len)) var(--md-ease-ticket) backwards;
+  transform-origin: 50% 0;
+}
+:where([data-motion-anim="on"]) :where(@sel(pages.ticket_panel)) {
+  animation: var(--md-kf-panel) calc(var(--md-dur-page) * var(--md-view-len)) var(--md-ease-ticket) calc(70ms * var(--md-speed)) backwards;
+  transform-origin: 50% 0;
+}
+:where([data-motion-anim="on"]) :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)),
+:where([data-motion-anim="on"]) :where(@sel(table.row)) {
+  animation: var(--md-kf-row) var(--md-dur-open) var(--md-ease-row) calc((var(--md-i, 0) * var(--md-row-step) + var(--md-row-base)) * var(--md-speed)) backwards;
+  transform-origin: 50% 0;
+}
+/* Page frame (title bar, toolbar): a quick fade whichever style is chosen, so
+   it never stacks a second effect on top of the content area's. */
+:where([data-motion-anim="on"]) :where(@sel(pages.list_page)) {
+  animation: md-fade var(--md-dur-open) var(--md-ease-out) backwards;
 }
 
 /* Row wave order: the nth row waits n × step. Past 14, rows are below the
    fold anyway and come in with the last group. */
-:where([data-motion-anim="on"]) :where(@sel(pages.row_wrapper)) {
+:where([data-motion-anim="on"]) :where(@sel(pages.row_wrapper), @sel(table.row)) {
   &:nth-child(2) { --md-i: 1; }  &:nth-child(3) { --md-i: 2; }  &:nth-child(4) { --md-i: 3; }
   &:nth-child(5) { --md-i: 4; }  &:nth-child(6) { --md-i: 5; }  &:nth-child(7) { --md-i: 6; }
   &:nth-child(8) { --md-i: 7; }  &:nth-child(9) { --md-i: 8; }  &:nth-child(10) { --md-i: 9; }

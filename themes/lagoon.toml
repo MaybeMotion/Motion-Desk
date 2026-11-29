@@ -1,0 +1,23 @@
+# Lagoon - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Lagoon"
+mode = "dark"
+
+[colors]
+background           = "#0A1716"
+surface              = "#132826"
+text                 = "#E3F5F2"
+text_muted           = "#92BDB6"
+text_faint           = "#678F89"
+accent               = "#3FE0C5"
+on_accent            = "#03170F"
+selection            = "#3FE0C522"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#B5EDE2"
+border               = "#FFFFFF14"
+danger               = "#FF6B78"
+success              = "#5BE38C"
+
+[style]
+corner_radius = 14
+glass_opacity = 0.72
+shadow        = 0.5

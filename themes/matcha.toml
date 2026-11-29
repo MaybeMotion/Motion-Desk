@@ -1,0 +1,23 @@
+# Matcha - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Matcha"
+mode = "dark"
+
+[colors]
+background           = "#101611"
+surface              = "#1C261D"
+text                 = "#EAF2E6"
+text_muted           = "#A7BBA2"
+text_faint           = "#7A8E76"
+accent               = "#A8D672"
+on_accent            = "#0F1708"
+selection            = "#A8D67224"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#D2E8BC"
+border               = "#FFFFFF14"
+danger               = "#FF6B6B"
+success              = "#7DDB8B"
+
+[style]
+corner_radius = 16
+glass_opacity = 0.78
+shadow        = 0.5

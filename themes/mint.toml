@@ -1,0 +1,23 @@
+# Mint - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Mint"
+mode = "light"
+
+[colors]
+background           = "#F4FBF7"
+surface              = "#E0F1E8"
+text                 = "#13231B"
+text_muted           = "#4C6458"
+text_faint           = "#728A7E"
+accent               = "#0B7A54"
+on_accent            = "#FFFFFF"
+selection            = "#0B7A541F"
+selection_text       = "#13231B"
+selection_text_muted = "#43594E"
+border               = "#0000001A"
+danger               = "#C93542"
+success              = "#0B7A54"
+
+[style]
+corner_radius = 16
+glass_opacity = 0.82
+shadow        = 0.3

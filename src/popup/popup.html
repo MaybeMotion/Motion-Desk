@@ -12,12 +12,48 @@
   <h1>MotionDesk</h1>
   <button id="off" class="ghost" type="button" title="Show Zoho Desk's own theme">Zoho default</button>
 </header>
+
 <section aria-labelledby="t-themes">
-  <h2 id="t-themes">Theme</h2>
+  <div class="head">
+    <h2 id="t-themes">Theme</h2>
+    <div class="chips" role="tablist" aria-label="Show themes">
+      <button type="button" role="tab" data-filter="all">All</button>
+      <button type="button" role="tab" data-filter="dark">Dark</button>
+      <button type="button" role="tab" data-filter="light">Light</button>
+    </div>
+  </div>
   <div id="themes" class="themes" role="radiogroup" aria-labelledby="t-themes"></div>
+  <div class="row-actions">
+    <button id="shuffle" class="pill" type="button" title="Pick a random theme from this list">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h2.5c1.6 0 2.6.8 3.5 2.2l1 1.6c.9 1.4 1.9 2.2 3.5 2.2H14M12 8l2 2-2 2M2 12h2.5c1 0 1.7-.3 2.3-.8M9.2 4.8c.6-.5 1.3-.8 2.3-.8H14M12 2l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Surprise me
+    </button>
+    <label class="select">
+      <span>Theme of the day</span>
+      <select id="daily">
+        <option value="off">Off</option>
+        <option value="all">Any theme</option>
+        <option value="dark">Dark themes</option>
+        <option value="light">Light themes</option>
+      </select>
+    </label>
+  </div>
 </section>
+
+<details id="maker" class="maker">
+  <summary><h2>Make your own</h2><span class="hint">pick two colours</span></summary>
+  <div class="maker-body">
+    <span id="custom-card" class="custom-preview" aria-hidden="true"></span>
+    <div class="maker-fields">
+      <label class="color-field"><input id="c-bg" type="color" value="#1b1a2e"><span>Background</span></label>
+      <label class="color-field"><input id="c-accent" type="color" value="#ff8a5c"><span>Accent</span></label>
+      <button id="use-custom" class="pill primary" type="button">Use my theme</button>
+    </div>
+  </div>
+</details>
+
 <section class="accent" aria-labelledby="t-accent">
-  <div class="accent-head">
+  <div class="head">
     <h2 id="t-accent">Accent</h2>
     <button id="reset-accent" class="link" type="button" hidden>Use theme accent</button>
   </div>
@@ -27,10 +63,47 @@
     </label>
   </div>
 </section>
-<section class="opts">
+
+<section aria-labelledby="t-motion">
+  <h2 id="t-motion">Motion</h2>
   <label class="row"><span>Animations</span><input id="anim" type="checkbox" role="switch"></label>
-  <label class="row"><span>Compact ticket list</span><input id="compact" type="checkbox" role="switch"></label>
+  <div class="stack"><span>Page transitions</span>
+    <div class="seg grid" id="trans" role="radiogroup" aria-label="Page transitions">
+      <button type="button" data-v="slide">Slide</button><button type="button" data-v="fade">Fade</button><button type="button" data-v="zoom">Zoom</button><button type="button" data-v="circle">Circle</button><button type="button" data-v="wipe">Wipe</button><button type="button" data-v="wave">Wave</button><button type="button" data-v="split">Split</button><button type="button" data-v="tilt">Tilt</button><button type="button" data-v="spring">Spring</button><button type="button" data-v="random" title="A different transition on each page load">Random</button>
+    </div>
+  </div>
+  <div class="row"><span>Speed</span>
+    <div class="seg" id="speed" role="radiogroup" aria-label="Animation speed">
+      <button type="button" data-v="relaxed">Relaxed</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="snappy">Snappy</button>
+    </div>
+  </div>
+  <div class="row"><span>Row hover</span>
+    <div class="seg" id="hover" role="radiogroup" aria-label="Row hover style">
+      <button type="button" data-v="pill">Pill</button><button type="button" data-v="lift">Lift</button><button type="button" data-v="glow">Glow</button><button type="button" data-v="plain">Plain</button>
+    </div>
+  </div>
 </section>
+
+<section aria-labelledby="t-look">
+  <h2 id="t-look">Look</h2>
+  <div class="row"><span>Font</span>
+    <div class="seg" id="font" role="radiogroup" aria-label="Font">
+      <button type="button" data-v="">Zoho</button><button type="button" data-v="segoe" style="font-family:'Segoe UI'">Segoe</button><button type="button" data-v="bahnschrift" style="font-family:Bahnschrift">Bahn</button><button type="button" data-v="sitka" style="font-family:'Sitka Text'">Sitka</button><button type="button" data-v="cascadia" style="font-family:'Cascadia Mono'">Mono</button>
+    </div>
+  </div>
+  <div class="row"><span>Density</span>
+    <div class="seg" id="compact" role="radiogroup" aria-label="List density">
+      <button type="button" data-v="off">Roomy</button><button type="button" data-v="cozy">Cozy</button><button type="button" data-v="on">Compact</button>
+    </div>
+  </div>
+  <div class="row"><span>Ambient glow</span>
+    <div class="seg" id="glow" role="radiogroup" aria-label="Ambient glow">
+      <button type="button" data-v="off">Off</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="vivid">Vivid</button>
+    </div>
+  </div>
+  <label class="row"><span>Glass menus</span><input id="glass" type="checkbox" role="switch"></label>
+</section>
+
 <p class="note">Your own themes in <code>%APPDATA%\Motion\themes</code> appear here after rebuilding MotionDesk (<code>cargo run</code>) and reloading the extension.</p>
 <script src="themes.js"></script>
 <script src="popup.js"></script>

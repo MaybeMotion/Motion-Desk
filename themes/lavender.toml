@@ -1,0 +1,23 @@
+# Lavender - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Lavender"
+mode = "light"
+
+[colors]
+background           = "#F8F6FD"
+surface              = "#EAE5F8"
+text                 = "#1E1A2E"
+text_muted           = "#5B5575"
+text_faint           = "#8E88A8"
+accent               = "#6A4BE0"
+on_accent            = "#FFFFFF"
+selection            = "#6A4BE01F"
+selection_text       = "#1E1A2E"
+selection_text_muted = "#514A6C"
+border               = "#0000001A"
+danger               = "#CC3352"
+success              = "#22894F"
+
+[style]
+corner_radius = 16
+glass_opacity = 0.8
+shadow        = 0.32

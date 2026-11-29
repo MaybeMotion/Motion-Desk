@@ -1,0 +1,23 @@
+# Plum - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Plum"
+mode = "dark"
+
+[colors]
+background           = "#160F1A"
+surface              = "#261A2C"
+text                 = "#F5ECF8"
+text_muted           = "#C2A8CC"
+text_faint           = "#94799E"
+accent               = "#E56BD9"
+on_accent            = "#1B0619"
+selection            = "#E56BD926"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#EDBCE7"
+border               = "#FFFFFF14"
+danger               = "#FF5C77"
+success              = "#5DD69A"
+
+[style]
+corner_radius = 16
+glass_opacity = 0.74
+shadow        = 0.55

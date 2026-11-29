@@ -1,0 +1,23 @@
+# Peach - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Peach"
+mode = "light"
+
+[colors]
+background           = "#FFF7F3"
+surface              = "#FBE4DA"
+text                 = "#2A1914"
+text_muted           = "#6E4E44"
+text_faint           = "#A0807A"
+accent               = "#C4432C"
+on_accent            = "#FFFFFF"
+selection            = "#C4432C1F"
+selection_text       = "#2A1914"
+selection_text_muted = "#634439"
+border               = "#0000001A"
+danger               = "#C42E3E"
+success              = "#258A4A"
+
+[style]
+corner_radius = 18
+glass_opacity = 0.82
+shadow        = 0.32

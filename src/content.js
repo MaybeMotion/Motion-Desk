@@ -1,26 +1,31 @@
 // MotionDesk content script. Runs at document_start in every Zoho Desk frame.
-// It sets three attributes (and, with a custom accent, a few colour
-// variables) on <html>; all styling is in motiondesk.css.
-// Must stay < 2 KB after build: no frameworks, no timers, no observers.
+// It sets data-motion-* attributes (and, for a custom accent or your own
+// theme, colour variables) on <html>; all styling is in motiondesk.css.
+// The popup stores the attributes ready-made (s.attrs), so new options cost
+// this script nothing. Must stay < 2 KB after build: no timers, no observers.
 (() => {
 const d = document.documentElement;
 if (!d) return;
 const K = "motiondesk";
-// Accent-derived tokens the popup computes for a custom accent colour.
-const V = ["accent", "accent-hover", "accent-pressed", "accent-soft", "accent-ring", "on-accent", "content-link", "sel", "sel-text"];
+// Theme of the day: rot is the list to rotate through, one per calendar day.
+const pick = (s) => s.rot && s.rot.length ? s.rot[Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) % s.rot.length] : s.theme || "__DEFAULT_THEME__";
+// "Random" transition: a different one from the pool on each page load.
+const rnd = (s) => s.pool && s.pool[Math.floor(Math.random() * s.pool.length)];
+let tr = null;
 const apply = (doc, s) => {
 const h = doc.documentElement;
 s = s || {};
-const t = s.theme || "__DEFAULT_THEME__";
-if (t === "off") delete h.dataset.motionTheme;
-else h.dataset.motionTheme = t;
-h.dataset.motionAnim = s.anim === false ? "off" : "on";
-h.dataset.motionCompact = s.compact ? "on" : "off";
-for (const k of V) {
-const v = s.vars && s.vars[k];
-if (v) h.style.setProperty("--md-" + k, v);
-else h.style.removeProperty("--md-" + k);
-}
+const t = pick(s);
+const a = { anim: s.anim === false ? "off" : "on", compact: s.compact ? "on" : "off", ...s.attrs, theme: t === "off" ? "" : t };
+if (a.trans === "random") a.trans = tr || (tr = rnd(s));
+for (const n of [...h.attributes]) if (n.name.startsWith("data-motion-") && !a[n.name.slice(12)]) h.removeAttribute(n.name);
+for (const k in a) if (a[k]) h.setAttribute("data-motion-" + k, a[k]);
+// Colour overrides for this theme (custom accent, your own theme): clear
+// the previous ones, then set the new ones.
+const st = h.style;
+for (let i = st.length; i--;) if (st[i].startsWith("--md-")) st.removeProperty(st[i]);
+const v = s.varsBy && s.varsBy[t];
+for (const k in v) st.setProperty("--md-" + k, v[k]);
 };
 // This frame and every same-origin frame inside it (editor, Knowledge Base).
 const all = (doc, s) => {
@@ -48,16 +53,18 @@ apply(document, s);
 save(s);
 });
 // 3. Live updates from the popup. The top frame updates itself and its
-//    same-origin frames together, inside a view transition when the theme
-//    changes, so everything is revealed in one smooth circle.
+//    same-origin frames together, inside a view transition when the colours
+//    change, so everything is revealed in one smooth circle.
 chrome.storage.onChanged.addListener((c, area) => {
 if (area !== "local" || !c[K] || !top) return;
 const s = c[K].newValue || {};
-const old = cur || {};
+const o = cur || {};
 cur = s;
+tr = null;
 save(s);
 const go = () => all(document, s);
-if (document.startViewTransition && s.anim !== false && (old.theme !== s.theme || JSON.stringify(old.vars) !== JSON.stringify(s.vars)) && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(go);
+const t = pick(s);
+if (document.startViewTransition && s.anim !== false && (pick(o) !== t || JSON.stringify(o.varsBy) !== JSON.stringify(s.varsBy)) && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(go);
 else go();
 });
 })();

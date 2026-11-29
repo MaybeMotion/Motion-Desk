@@ -1,0 +1,23 @@
+# Chalk - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Chalk"
+mode = "light"
+
+[colors]
+background           = "#FFFFFF"
+surface              = "#F0F0F0"
+text                 = "#111111"
+text_muted           = "#555555"
+text_faint           = "#888888"
+accent               = "#111111"
+on_accent            = "#FFFFFF"
+selection            = "#0000000F"
+selection_text       = "#111111"
+selection_text_muted = "#444444"
+border               = "#0000001F"
+danger               = "#C62828"
+success              = "#1B7F3A"
+
+[style]
+corner_radius = 6
+glass_opacity = 0.9
+shadow        = 0.25

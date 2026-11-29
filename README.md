@@ -187,3 +187,65 @@ animated without delaying Zoho's own code; MotionDesk doesn't do that.
   theme changes (light and dark themes derive differently).
 - **Compact ticket list**: rows 70px → 52px (no content is clipped).
 - **Animations** on/off; the OS reduced-motion setting always wins.
+
+## Page transitions
+
+`src/css/65-transitions.css`. Zoho mounts fresh containers when you switch
+module or view or open a ticket; a keyframe plays on each as it arrives (no
+script watches the page), with `animation-fill-mode: backwards` so nothing is
+left behind afterwards.
+
+| Popup → Transitions | List content (page load *and* every view switch) | Rows (classic + table view) | Opening a ticket |
+|---|---|---|---|
+| Slide (default) | rises 18px | wave, 32 ms apart | thread swipes in from the right, side panel follows |
+| Fade | cross-fade | fade wave | cross-fade |
+| Zoom | scales up from 96.5% | zoom wave | scales up |
+| Circle | feathered iris from the nav corner | fade wave | feathered iris from the left edge |
+
+The effect sits on the list's content area (Table View's table, or the classic
+list inside its card), which Zoho rebuilds on every view switch as well as on
+page load; the page frame around it only fades, so effects never stack.
+
+Speed (Relaxed / Normal / Snappy) scales every duration through `--md-speed`.
+The Circle iris animates `mask-size` of a soft radial gradient (gradients
+themselves don't interpolate in Chrome); every mask property lives inside the
+keyframes, so no mask remains once it finishes.
+
+## Themes
+
+29 themes: the 9 Motion built-ins, plus MotionDesk's own 20 in `themes/`
+(same TOML format, parsed by `motion-theme`): Twilight, Volcano, Deep Sea,
+Matcha, Neon, Espresso, Plum, Glacier, Copper, Lagoon, Carbon, Cherry
+(dark) and Paper, Citrus, Mint, Lavender, Peach, Sky, Sand, Chalk (light).
+A file in `%APPDATA%\Motion\themes` with the same name overrides one.
+
+## More popup options
+
+- **Theme**: All / Dark / Light filter, **Surprise me** (random from the
+  filter), **Theme of the day** (rotates daily through any / dark / light
+  themes; the content script picks today's from the stored list).
+- **Make your own**: choose a background and an accent; the popup derives a
+  full Motion palette and every token with the same formulas as
+  `tokens.rs` (checked: 1,160 tokens across all themes, 0 mismatches). It
+  appears as "Yours ★" in the grid.
+- **Font**: Zoho / Segoe / Bahnschrift / Sitka / Mono, applied to all of
+  Zoho's text (`src/css/75-fonts.css`).
+
+## Even more options (popup)
+
+- **Transitions**: Slide, Fade, Zoom, Circle, **Wipe** (soft swipe from the
+  left), **Wave** (a soft ocean-wave edge washes down from the top, drifting
+  sideways), **Split** (opens from the centre), **Tilt** (3D tilt into place),
+  **Spring** (bouncy pop-in) and **Random** (a different one each page load).
+  Each style only sets which keyframes/curves the shared rules use
+  (`--md-kf-*`, `--md-ease-*`), so adding one is a few lines in
+  `src/css/65-transitions.css`.
+- **Row hover**: Pill (default), Lift, Glow (accent ring), Plain (Zoho's own).
+- **Density**: Roomy / Cozy (58px rows) / Compact (46px).
+- **Ambient glow**: Off / Soft / Vivid pools of accent light behind lists and
+  tickets (a static background, painted once).
+- **Glass menus**: dropdowns, menus and tooltips turn translucent (the theme's
+  glass opacity, token `--md-elevated-glass`) with a frosted blur behind.
+
+The popup stores the finished `data-motion-*` attributes (`attrs`), so the
+content script applies whatever it's given; new options don't grow it.

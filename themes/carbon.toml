@@ -1,0 +1,23 @@
+# Carbon - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Carbon"
+mode = "dark"
+
+[colors]
+background           = "#0E0E0E"
+surface              = "#1C1C1C"
+text                 = "#F2F2F2"
+text_muted           = "#ABABAB"
+text_faint           = "#7E7E7E"
+accent               = "#F2F2F2"
+on_accent            = "#0E0E0E"
+selection            = "#FFFFFF1C"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#C8C8C8"
+border               = "#FFFFFF16"
+danger               = "#FF5C5C"
+success              = "#5CD18C"
+
+[style]
+corner_radius = 8
+glass_opacity = 0.85
+shadow        = 0.6

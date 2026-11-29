@@ -1,0 +1,55 @@
+/* Extra looks from the popup. Each is an attribute on <html>; without it,
+   none of these selectors match. */
+
+/* ---- Density (data-motion-compact: off / cozy / on) -------------------------- */
+:where([data-motion-compact="cozy"]) @sel(compact.row_inner):not(#\9) {
+  min-height: 58px;
+  padding-block: 9px;
+}
+
+/* ---- Row hover style (data-motion-hover) ----------------------------------------
+   pill (default) is in 60-motion.css. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Lift: no highlight, a bigger lift and a stronger shadow. */
+  :where([data-motion-anim="on"][data-motion-hover="lift"]) @sel(list.row)::before,
+  :where([data-motion-anim="on"][data-motion-hover="lift"]) @sel(list.row):hover::before,
+  :where([data-motion-anim="on"][data-motion-hover="lift"]) @sel(motion.row_active)::before { opacity: 0; }
+  :where([data-motion-anim="on"][data-motion-hover="lift"]) @sel(list.row):hover { transform: translateY(-4px); }
+  :where([data-motion-anim="on"][data-motion-hover="lift"]) @sel(list.row)::after { box-shadow: var(--md-shadow); }
+  /* Glow: an accent-tinted pill with a soft accent ring around it. */
+  :where([data-motion-anim="on"][data-motion-hover="glow"]) @sel(list.row)::before { background: var(--md-accent-soft); }
+  :where([data-motion-anim="on"][data-motion-hover="glow"]) @sel(list.row)::after {
+    box-shadow: 0 0 0 1px var(--md-accent-ring), 0 6px 24px var(--md-accent-soft);
+  }
+}
+/* Plain: Zoho's own hover, no pill or lift (works with animations off too). */
+:where([data-motion-hover="plain"]) @sel(list.row)::before,
+:where([data-motion-hover="plain"]) @sel(list.row)::after { content: none; }
+:where([data-motion-hover="plain"]) @sel(list.row):hover { transform: none; }
+:where([data-motion-hover="plain"]) @sel(motion.row_hover):hover:not(#\9) { background-color: var(--md-hover); }
+:where([data-motion-hover="plain"]) @sel(motion.row_active):not(#\9) { background-color: var(--md-sel); }
+
+/* ---- Ambient glow (data-motion-glow: soft / vivid) -------------------------------
+   Two soft pools of accent light behind the list and the ticket thread. It is
+   a static background image: painted once, no animation, no compositing. */
+:where([data-motion-glow="soft"]) :where(@sel(custom.glow_surfaces)) {
+  background-image:
+    radial-gradient(ellipse 55% 45% at 92% 0%, color-mix(in srgb, var(--md-accent) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 0% 100%, color-mix(in srgb, var(--md-accent) 9%, transparent), transparent 70%);
+}
+:where([data-motion-glow="vivid"]) :where(@sel(custom.glow_surfaces)) {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 92% 0%, color-mix(in srgb, var(--md-accent) 30%, transparent), transparent 72%),
+    radial-gradient(ellipse 50% 45% at 0% 100%, color-mix(in srgb, var(--md-accent) 20%, transparent), transparent 72%),
+    radial-gradient(ellipse 35% 30% at 55% 60%, color-mix(in srgb, var(--md-accent) 8%, transparent), transparent 75%);
+}
+
+/* ---- Glass menus (data-motion-glass="on") ------------------------------------------
+   Dropdowns, menus and tooltips become translucent (the theme's glass
+   opacity) with the content behind them blurred, like the Motion apps. The
+   blur only exists while a menu is open, and menus are small. */
+:where([data-motion-glass="on"]) :where(@sel(custom.glass_surfaces)):not(#\9) {
+  background-color: var(--md-elevated-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}

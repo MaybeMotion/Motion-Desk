@@ -1,0 +1,23 @@
+# Cherry - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Cherry"
+mode = "dark"
+
+[colors]
+background           = "#170B10"
+surface              = "#2A141C"
+text                 = "#F8EBEF"
+text_muted           = "#CBA2AF"
+text_faint           = "#9B7682"
+accent               = "#FF4F7B"
+on_accent            = "#1C0309"
+selection            = "#FF4F7B26"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#F4B9C9"
+border               = "#FFFFFF14"
+danger               = "#FF6060"
+success              = "#56D69A"
+
+[style]
+corner_radius = 14
+glass_opacity = 0.74
+shadow        = 0.55

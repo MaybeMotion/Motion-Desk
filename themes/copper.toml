@@ -1,0 +1,23 @@
+# Copper - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Copper"
+mode = "dark"
+
+[colors]
+background           = "#141416"
+surface              = "#222226"
+text                 = "#EFEDEA"
+text_muted           = "#B3ABA2"
+text_faint           = "#867E76"
+accent               = "#D9824A"
+on_accent            = "#170A02"
+selection            = "#D9824A24"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#ECC5A8"
+border               = "#FFFFFF14"
+danger               = "#FF5F5F"
+success              = "#6CCF8E"
+
+[style]
+corner_radius = 10
+glass_opacity = 0.8
+shadow        = 0.55

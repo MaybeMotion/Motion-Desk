@@ -1,0 +1,23 @@
+# Twilight - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Twilight"
+mode = "dark"
+
+[colors]
+background           = "#12131F"
+surface              = "#1F2136"
+text                 = "#ECEDF8"
+text_muted           = "#A5A8C6"
+text_faint           = "#7A7E9E"
+accent               = "#9B8CFF"
+on_accent            = "#0E0D1A"
+selection            = "#9B8CFF24"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#C9C3F2"
+border               = "#FFFFFF14"
+danger               = "#FF6B7D"
+success              = "#4BD69A"
+
+[style]
+corner_radius = 14
+glass_opacity = 0.74
+shadow        = 0.55

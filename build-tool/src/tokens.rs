@@ -82,6 +82,8 @@ pub fn tokens(t: &Theme) -> Vec<(&'static str, String)> {
         ("success", C::from(k.success).over(bg).css()),
         ("success-soft", C::from(k.success).with_alpha(0.16).css()),
         ("glass", bg.with_alpha(glass_a).css()),
+        // Frosted "glass menus": the raised surface at the theme's glass opacity.
+        ("elevated-glass", elevated.with_alpha(glass_a.clamp(0.55, 0.9)).css()),
         ("tooltip", if dark { elevated.mix(WHITE, 0.08).css() } else { text.css() }),
         ("tooltip-text", if dark { text.css() } else { bg.css() }),
         ("scroll", text.with_alpha(if dark { 0.18 } else { 0.22 }).over(bg).css()),

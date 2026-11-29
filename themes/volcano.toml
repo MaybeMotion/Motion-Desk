@@ -1,0 +1,23 @@
+# Volcano - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Volcano"
+mode = "dark"
+
+[colors]
+background           = "#160D0C"
+surface              = "#2A1715"
+text                 = "#F7ECE8"
+text_muted           = "#C9A59C"
+text_faint           = "#9A7A72"
+accent               = "#FF5A36"
+on_accent            = "#1A0805"
+selection            = "#FF5A3626"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#F0C2B5"
+border               = "#FFFFFF14"
+danger               = "#FF4D6A"
+success              = "#5BD68B"
+
+[style]
+corner_radius = 12
+glass_opacity = 0.76
+shadow        = 0.6

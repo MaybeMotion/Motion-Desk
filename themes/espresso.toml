@@ -1,0 +1,23 @@
+# Espresso - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Espresso"
+mode = "dark"
+
+[colors]
+background           = "#15100D"
+surface              = "#251C17"
+text                 = "#F5ECE4"
+text_muted           = "#C4AE9D"
+text_faint           = "#957F6F"
+accent               = "#E0A15E"
+on_accent            = "#1A0F05"
+selection            = "#E0A15E24"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#EBD0B2"
+border               = "#FFFFFF14"
+danger               = "#FF6A5C"
+success              = "#7CCB8A"
+
+[style]
+corner_radius = 14
+glass_opacity = 0.78
+shadow        = 0.5

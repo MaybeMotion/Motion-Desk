@@ -1,0 +1,23 @@
+# Glacier - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Glacier"
+mode = "dark"
+
+[colors]
+background           = "#111720"
+surface              = "#1C2532"
+text                 = "#EAF1F8"
+text_muted           = "#A2B3C6"
+text_faint           = "#75879B"
+accent               = "#8FD3FF"
+on_accent            = "#06131D"
+selection            = "#8FD3FF22"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#C3E4F7"
+border               = "#FFFFFF14"
+danger               = "#FF6B7A"
+success              = "#5ED9A0"
+
+[style]
+corner_radius = 12
+glass_opacity = 0.7
+shadow        = 0.5

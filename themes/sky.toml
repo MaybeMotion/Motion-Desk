@@ -1,0 +1,23 @@
+# Sky - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Sky"
+mode = "light"
+
+[colors]
+background           = "#F5F9FD"
+surface              = "#E1ECF7"
+text                 = "#14202D"
+text_muted           = "#4A5D72"
+text_faint           = "#7E91A6"
+accent               = "#1A6AC2"
+on_accent            = "#FFFFFF"
+selection            = "#1A6AC21C"
+selection_text       = "#14202D"
+selection_text_muted = "#42546A"
+border               = "#0000001A"
+danger               = "#C9333F"
+success              = "#1A8A50"
+
+[style]
+corner_radius = 12
+glass_opacity = 0.8
+shadow        = 0.3

@@ -1,0 +1,23 @@
+# Deep Sea - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Deep Sea"
+mode = "dark"
+
+[colors]
+background           = "#07131F"
+surface              = "#0F2235"
+text                 = "#E5F1FB"
+text_muted           = "#93B2CB"
+text_faint           = "#6A879F"
+accent               = "#2BD4E8"
+on_accent            = "#04171C"
+selection            = "#2BD4E822"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#B7E4EC"
+border               = "#FFFFFF14"
+danger               = "#FF6478"
+success              = "#3DDC97"
+
+[style]
+corner_radius = 14
+glass_opacity = 0.7
+shadow        = 0.55

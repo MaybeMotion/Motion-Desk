@@ -192,7 +192,23 @@ fn build(opts: &Opts) -> Result<String, String> {
     let mut warnings: Vec<String> = Vec::new();
 
     // ---- Themes -------------------------------------------------------
-    let (mut themes, problems) = motion_theme::load_themes();
+    let (mut themes, mut problems) = motion_theme::load_themes();
+    // MotionDesk's own extra themes (themes/*.toml, the same Motion theme
+    // format). Built-in and %APPDATA%Motion	hemes files with the same id win.
+    if let Ok(entries) = std::fs::read_dir(root.join("themes")) {
+        let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "toml")).collect();
+        paths.sort();
+        for p in paths {
+            let id = p.file_stem().unwrap_or_default().to_string_lossy().to_lowercase();
+            if themes.iter().any(|t| t.id == id) {
+                continue;
+            }
+            match read(&p).and_then(|text| motion_theme::Theme::parse(&id, &text)) {
+                Ok(t) => themes.push(t),
+                Err(e) => problems.push(e),
+            }
+        }
+    }
     for p in problems {
         warnings.push(format!("user theme skipped (missing/invalid tokens): {p}"));
     }
@@ -258,6 +274,8 @@ fn build(opts: &Opts) -> Result<String, String> {
             // Surface (opaque) and how the selection relates to the accent, so a
             // custom accent can recolour the selection the same way.
             "surface": tokens::tokens(t).into_iter().find(|(k, _)| *k == "surface").map(|(_, v)| v),
+            "colors": &t.colors,
+            "style": &t.style,
             "selAlpha": tokens::selection_accent_alpha(t),
         }))
         .collect();
@@ -382,12 +400,21 @@ fn minify_js(src: &str) -> String {
         }
     }
     no_block.push_str(rest);
-    no_block
-        .lines()
-        .map(str::trim)
-        .filter(|l| !l.is_empty() && !l.starts_with("//"))
-        .collect::<Vec<_>>()
-        .join("\n")
+    // Join lines. After a line ending in { ; , ( or } nothing is needed (our
+    // scripts always end statements with ;), otherwise keep the newline so
+    // automatic semicolon insertion behaves exactly as in the source.
+    let lines: Vec<&str> = no_block.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with("//")).collect();
+    let mut out = String::with_capacity(no_block.len());
+    for (i, l) in lines.iter().enumerate() {
+        if i > 0 {
+            let prev = lines[i - 1];
+            if !prev.ends_with(['{', ';', ',', '(', '}']) {
+                out.push('\n');
+            }
+        }
+        out.push_str(l);
+    }
+    out
 }
 
 fn gzip_len(bytes: &[u8]) -> usize {
@@ -428,6 +455,7 @@ fn watch(opts: &Opts) {
         (root.join("selectors.toml"), RecursiveMode::NonRecursive),
         (root.join("motiondesk.toml"), RecursiveMode::NonRecursive),
         (root.join("motiondesk.local.toml"), RecursiveMode::NonRecursive),
+        (root.join("themes"), RecursiveMode::NonRecursive),
         (root.join("..").join("MotionShared").join("motion-theme").join("themes"), RecursiveMode::NonRecursive),
     ];
     let user = motion_theme::themes_dir();

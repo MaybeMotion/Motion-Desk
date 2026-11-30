@@ -119,7 +119,7 @@ fn main() {
 }
 
 /// Downloads every stylesheet listed in zoho/sources.txt into zoho/css/
-/// (replacing the old snapshot). Uses the curl that ships with Windows 10+.
+/// (replacing the old snapshot). Uses the system curl executable.
 fn fetch_zoho(root: &Path) -> Result<(), String> {
     let list = read(&root.join("zoho").join("sources.txt"))?;
     let urls: Vec<&str> = list.lines().map(str::trim).filter(|l| l.starts_with("https://")).collect();

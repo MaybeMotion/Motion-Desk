@@ -249,3 +249,76 @@ A file in `%APPDATA%\Motion\themes` with the same name overrides one.
 
 The popup stores the finished `data-motion-*` attributes (`attrs`), so the
 content script applies whatever it's given; new options don't grow it.
+
+## Build on macOS
+
+MotionDesk is a cross-platform Chrome extension. The Rust build tool also runs
+on macOS; the extension itself does not need a separate Mac version.
+
+### One-time setup
+
+1. Install Apple's command-line build tools:
+
+   ```sh
+   xcode-select --install
+   ```
+
+2. Install Rust using the official rustup installer:
+
+   ```sh
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+   source "$HOME/.cargo/env"
+   ```
+
+3. Clone both repositories side by side. The folder name `MotionShared` is
+   intentional: the workspace uses it as a relative path dependency.
+
+   ```sh
+   mkdir -p ~/Developer
+   cd ~/Developer
+   git clone https://github.com/MaybeMotion/Motion-Shared.git MotionShared
+   git clone https://github.com/MaybeMotion/Motion-Desk.git Motion-Desk
+   cd Motion-Desk
+   ```
+
+   The resulting layout must be:
+
+   ```text
+   ~/Developer/
+   ├── MotionShared/
+   │   └── motion-theme/
+   └── Motion-Desk/
+       ├── Cargo.toml
+       └── build-tool/
+   ```
+
+4. Build the unpacked extension:
+
+   ```sh
+   cargo run --locked -p motiondesk-build
+   ```
+
+   For development with automatic rebuilds:
+
+   ```sh
+   cargo run --locked -p motiondesk-build -- --watch
+   ```
+
+   To create the Chrome Web Store ZIP:
+
+   ```sh
+   cargo run --locked -p motiondesk-build -- --zip
+   ```
+
+5. In Chrome, open `chrome://extensions`, enable **Developer mode**, choose
+   **Load unpacked**, and select `Motion-Desk/dist`.
+
+### Custom Motion themes on macOS
+
+Custom shared themes are read from:
+
+```text
+~/Library/Application Support/Motion/themes/
+```
+
+This is the macOS equivalent of `%APPDATA%\\Motion\\themes` on Windows.

@@ -174,7 +174,7 @@ reveal) a mask are animated.
 | Dropdowns, menus, editor menus | fade + slide 12px + scale from 88%, growing out of the corner they're anchored to (`data-position`) | `--md-ease-pop` 280 ms |
 | Tooltips | fade + 4px rise | `--md-ease-out` 200 ms |
 | Side panels / backdrops / global search | slide 48px from the right / fade / drop 16px | pop 280 ms / out 200 ms |
-| Theme switch | circular reveal from the toolbar corner, 90px feathered edge (View Transitions API) | `--md-ease-in-out` 720 ms |
+| Theme switch | circular reveal from the toolbar corner, 90px feathered edge (View Transitions API); other styles in the popup, see below | `--md-ease-in-out` 720 ms |
 
 `--md-ease-pop` is `cubic-bezier(0.33, 1.38, 0.65, 1.01)`, a least-squares fit
 of Motion's `ease_out_back` (c1 = 1.20158): max error 0.0012, 5.3% overshoot
@@ -258,18 +258,37 @@ A file in `%APPDATA%\Motion\themes` with the same name overrides one.
   of them also work in Table View (`src/css/85-hover.css`), drawn in an
   overlay above Table View's opaque sticky cells.
 - **Hover polish** (on by default): navigation items slide, module and ticket
-  tabs rise, top bar icons pop, ticket cards lift.
+  tabs rise, top bar icons pop, ticket cards lift, toolbar buttons press in,
+  the + button glows, a row's quick-action icons pop, dropdown items slide
+  in, status badges and avatars get an accent ring, ticket subjects turn the
+  accent colour.
+- **Theme change**: Circle (default, from the top right), Centre (circle from
+  the middle), Fade, Wipe (left to right), Blinds (horizontal slats), Zoom
+  (the new theme settles in from slightly larger) or Off (instant).
 - **Density**: Roomy / Cozy (58px rows) / Compact (46px).
 - **Ambient glow**: Off / Soft / Vivid pools of accent light behind lists and
-  tickets (a static background, painted once).
-- **Glass menus**: dropdowns, menus and tooltips turn translucent (the theme's
-  glass opacity, token `--md-elevated-glass`) with a frosted blur behind.
+  tickets (a static background, painted once). The list toolbar and Table
+  View's column headers turn translucent so the glow runs under them instead
+  of stopping at their edge.
+- **Glass menus**: dropdowns, menus, popovers and tooltips become frosted
+  glass: 58% of the elevated colour, `blur(22px) saturate(1.8)` behind, a
+  hairline edge and a top highlight.
+
+Read tickets (opened, nothing new) are greyed in every list view; new tickets
+and tickets with a reply stay bright and bold. Zoho's own read-text variables
+are pinned to `text-muted` in `zoho-map.toml` (Classic and Compact View name
+their classes the other way round: there the read ticket has `unreadTxt`).
 
 The popup stores the finished `data-motion-*` attributes (`attrs`), so the
 content script applies whatever it's given; new options don't grow it.
 
 ## Known Zoho pitfalls
 
+- A `backdrop-filter` (or `isolation`, `filter` ...) on a container makes it a
+  backdrop root and a stacking context: menus that open inside it (the list
+  toolbar's Table View and saved-filter menus) can no longer blur the page
+  behind them and end up under the table. Put blur on a `::before` layer of
+  the element that needs it, never on a container that hosts menus.
 - Never leave a `transform` (or `opacity` < 1, `filter` ...) on a Zoho
   container after an animation: it becomes a stacking context and traps the
   z-index of everything inside. Every animation uses fill-mode `backwards`,

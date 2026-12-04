@@ -15,6 +15,14 @@
 
 # Exact variable name -> role.
 [force]
+# Tickets that have been opened and have nothing new are greyed out; new
+# tickets and tickets with a reply stay bright (and bold, which is Zoho's own).
+"--zdt_tableviewlist_read_text" = "text-muted"
+"--zdt_kanbanlistitem_read_text" = "text-muted"
+"--zdt_tvassignee_read_text" = "text-muted"
+# Classic / Compact View name it the other way round: there an opened ticket
+# carries the "unreadTxt" class, coloured by this variable.
+"--zdt_modulelist_unread_text" = "text-muted"
 # Unchecked checkbox/radio outlines must stay clearly visible in every theme.
 "--zdt_checkbox_default_stroke_border" = "text-faint"
 "--hct_checkbox_default_stroke_border" = "text-faint"

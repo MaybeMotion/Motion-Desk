@@ -159,4 +159,50 @@
   box-shadow: var(--md-shadow-sm);
 }
 
+/* Toolbar buttons press in when clicked (every button already rises a touch on hover, 60-motion.css). */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.button), @sel(hover.primary_button)) {
+  transition: transform var(--md-dur) var(--md-ease-pop), box-shadow var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.button), @sel(hover.primary_button)):not(@sel(hover.status)):active {
+  transform: scale(0.95);
+  transition-duration: var(--md-dur-fast);
+}
+/* The + button glows in the accent colour. */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.primary_button)):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px var(--md-accent-soft), 0 0 0 3px var(--md-accent-ring);
+}
+/* A row's quick-action icons pop, and press in when clicked. */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.row_icon)) > * {
+  transition: transform var(--md-dur-open) var(--md-ease-pop);
+}
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.row_icon)):hover > * { transform: scale(1.2); }
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.row_icon)):active > * { transform: scale(0.88); transition-duration: var(--md-dur-fast); }
+/* Dropdown and menu items: the label slides in a little. */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.menu_item)) > * {
+  transition: transform var(--md-dur) var(--md-ease-pop);
+}
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.menu_item)):hover > * { transform: translateX(3px); }
+/* The status badge gets a soft accent halo. No transform here:
+   its menu can open inside it, and a transform would move the menu. */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.status)) {
+  transition: box-shadow var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.status)):hover {
+  box-shadow: 0 0 0 3px var(--md-accent-ring);
+}
+/* Avatars grow a little with an accent ring. */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.avatar)) {
+  transition: transform var(--md-dur-open) var(--md-ease-pop), box-shadow var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.avatar)):hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px var(--md-accent-ring);
+}
+/* Ticket subjects turn the accent colour. */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.subject)) {
+  transition: color var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.subject)):hover:not(#\9) { color: var(--md-accent); }
+
 } /* prefers-reduced-motion */

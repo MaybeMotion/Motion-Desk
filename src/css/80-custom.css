@@ -44,12 +44,45 @@
     radial-gradient(ellipse 35% 30% at 55% 60%, color-mix(in srgb, var(--md-accent) 8%, transparent), transparent 75%);
 }
 
-/* ---- Glass menus (data-motion-glass="on") ------------------------------------------
-   Dropdowns, menus and tooltips become translucent (the theme's glass
-   opacity) with the content behind them blurred, like the Motion apps. The
-   blur only exists while a menu is open, and menus are small. */
-:where([data-motion-glass="on"]) :where(@sel(custom.glass_surfaces)):not(#\9) {
-  background-color: var(--md-elevated-glass);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
+/* The list toolbar and Table View's column headers are solid, so the glow
+   (brightest at the top) used to stop dead at their bottom edge. With the glow
+   on they become translucent: the glow shows through them. Rows scroll under
+   the sticky column headers, so those also blur what is behind them, on a
+   ::before layer: a backdrop-filter on the cell itself would make it a
+   "backdrop root". The toolbar gets no blur and no stacking context, because
+   the menus it opens (Table View, saved filters ...) live inside it and must
+   stay above the table and blur the page behind them. */
+:where([data-motion-glow]) :where(@sel(custom.glow_surfaces)) :where(@sel(custom.glow_headers)):not(#\9) {
+  background-color: color-mix(in srgb, var(--md-bg) 20%, transparent);
 }
+:where([data-motion-glow]) :where(@sel(custom.glow_surfaces)) :where(@sel(custom.glow_head_cells)):not(#\9) {
+  isolation: isolate;
+}
+:where([data-motion-glow]) :where(@sel(custom.glow_surfaces)) :where(@sel(custom.glow_head_cells))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+/* Table View's sticky first column (checkbox, ticket number) is solid too;
+   hovered rows keep Zoho's hover colour. */
+:where([data-motion-glow]) :where(@sel(custom.glow_surfaces)) :where(tr:not(:hover)) > :where(@sel(custom.glow_sticky_cell)):not(#\9) {
+  background-color: transparent;
+}
+
+/* ---- Glass menus (data-motion-glass="on") ------------------------------------------
+   Dropdowns, menus, popovers and tooltips become frosted glass: see-through
+   enough that the page behind clearly shows (blurred and a little more
+   saturated), with a hairline light edge so the glass reads as a surface.
+   The blur only exists while a menu is open, and menus are small. */
+:where([data-motion-glass="on"]) :where(@sel(custom.glass_surfaces)):not(#\9) {
+  background-color: color-mix(in srgb, var(--md-elevated) 58%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  border: 1px solid color-mix(in srgb, var(--md-text) 14%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent), var(--md-shadow);
+}
+

@@ -89,6 +89,12 @@ row = "tbody[data-id^=\"list_view_\"] > tr[data-id^=\"table_\"]"
 [custom]
 # Surfaces that get the ambient glow painted behind their (transparent) rows.
 glow_surfaces = [".zd_v2-listpagelayout-container", ".zd_v2-conversationlist-listContainer"]
+# Solid layers on top of a glowing list: the list toolbar, Table View's
+# column headers and its sticky first column. With the glow on they turn
+# translucent so the glow runs under them instead of stopping at their edge.
+glow_headers = [".zd_v2-listheader-container", "td.zd_v2-tableviewpage-tablehead"]
+glow_head_cells = "td.zd_v2-tableviewpage-tablehead"
+glow_sticky_cell = "td.zd_v2-tableviewlist-firstnode"
 # Floating surfaces that turn to frosted glass with "Glass menus".
 glass_surfaces = [".zd_v2-dropboxelement-subContainer", ".zd_v2-tooltip-tooltipcont", ".zde_dd_popup", ".KB_Editor_common_DropDown", ".zd_v2-popover-popup"]
 
@@ -110,3 +116,17 @@ top_icon = ".zd_v2-topbaricon-item"
 card = ".zd_v2-kanbanlistitem-container"
 # Tabs in a ticket (Conversation, Resolution, Time Entry ...).
 detail_tab = ".zd_v2-detailviewcommon-tab"
+# Toolbar buttons (view switcher, refresh, filters, more ...).
+button = ".zd_v2-rippleeffect-effect"
+# The "+" quick action button in the top bar.
+primary_button = ".zd_v2-allmoduleformshortcut-addmoduleicon"
+# A row's quick actions (peek, mark read/unread, edit, delete).
+row_icon = ".zd_v2-icons-iconStyle"
+# Items in dropdowns and menus.
+menu_item = ".zd_v2-listitem-list"
+# The status badge (Open, On Hold ...) on each ticket.
+status = ".zd_v2-statusdropdown-container"
+# Avatars (agents, contacts, your profile).
+avatar = ".zd_v2-avatar-avatar"
+# Ticket subjects in the lists.
+subject = ".zd_v2-subject-cursorPointer"

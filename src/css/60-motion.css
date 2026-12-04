@@ -132,10 +132,23 @@
 }
 
 /* ----------------------------------------------------- theme switch
-   content.js wraps the theme change in document.startViewTransition(); the
-   new theme is revealed by a growing circle from the top-right corner (where
-   the MotionDesk toolbar button is), with a 90px feathered edge. */
+   content.js wraps the theme change in document.startViewTransition(); how
+   the new theme is revealed is picked in the popup (data-motion-themefx):
+     (none)  Circle: grows from the top-right corner, where the MotionDesk
+             toolbar button is, with a 90px feathered edge
+     centre  a circle that grows from the middle of the window
+     fade    a plain cross-fade
+     wipe    a soft-edged sweep from left to right
+     blinds  horizontal slats open together
+     zoom    the new theme fades in while settling from 103% scale
+     off     instant (no animation at all)
+   Speed (--md-speed) scales all of them. */
 @property --md-reveal {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --md-slat {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
@@ -143,9 +156,21 @@
 @keyframes md-reveal {
   from { --md-reveal: 0px; }
   /* Window diagonal plus the feather: the circle clears the far corner just
-     as the animation ends, so all 720 ms are visible. */
+     as the animation ends, so the whole duration is visible. */
   to   { --md-reveal: calc(hypot(100vw, 100vh) + 90px); }
 }
+@keyframes md-reveal-half {
+  from { --md-reveal: 0px; }
+  to   { --md-reveal: calc(hypot(50vw, 50vh) + 90px); }
+}
+@keyframes md-reveal-wide {
+  from { --md-reveal: 0px; }
+  to   { --md-reveal: calc(100vw + 160px); }
+}
+@keyframes md-slats { from { --md-slat: 0px; } to { --md-slat: 48px; } }
+@keyframes md-vt-fade { from { opacity: 0; } }
+@keyframes md-vt-zoom { from { opacity: 0; transform: scale(1.03); } }
+
 :root[data-motion-anim="on"]::view-transition-old(root),
 :root[data-motion-anim="on"]::view-transition-new(root) {
   animation: none;
@@ -154,7 +179,37 @@
 :root[data-motion-anim="on"]::view-transition-new(root) {
   -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 calc(var(--md-reveal) - 90px), transparent var(--md-reveal));
   mask-image: radial-gradient(circle at 100% 0%, #000 calc(var(--md-reveal) - 90px), transparent var(--md-reveal));
-  animation: md-reveal 720ms var(--md-ease-in-out) backwards;
+  animation: md-reveal calc(720ms * var(--md-speed)) var(--md-ease-in-out) both;
+}
+:root[data-motion-anim="on"][data-motion-themefx="centre"]::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--md-reveal) - 90px), transparent var(--md-reveal));
+  mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--md-reveal) - 90px), transparent var(--md-reveal));
+  animation: md-reveal-half calc(620ms * var(--md-speed)) var(--md-ease-in-out) both;
+}
+:root[data-motion-anim="on"][data-motion-themefx="fade"]::view-transition-new(root) {
+  -webkit-mask-image: none; mask-image: none;
+  animation: md-vt-fade calc(420ms * var(--md-speed)) var(--md-ease-out) both;
+}
+:root[data-motion-anim="on"][data-motion-themefx="wipe"]::view-transition-new(root) {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(var(--md-reveal) - 160px), transparent var(--md-reveal));
+  mask-image: linear-gradient(to right, #000 calc(var(--md-reveal) - 160px), transparent var(--md-reveal));
+  animation: md-reveal-wide calc(680ms * var(--md-speed)) var(--md-ease-in-out) both;
+}
+:root[data-motion-anim="on"][data-motion-themefx="blinds"]::view-transition-new(root) {
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0, #000 var(--md-slat), transparent var(--md-slat), transparent 48px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0, #000 var(--md-slat), transparent var(--md-slat), transparent 48px);
+  animation: md-slats calc(560ms * var(--md-speed)) var(--md-ease-in-out) both;
+}
+:root[data-motion-anim="on"][data-motion-themefx="zoom"]::view-transition-new(root) {
+  -webkit-mask-image: none; mask-image: none;
+  animation: md-vt-zoom calc(480ms * var(--md-speed)) var(--md-ease-out) both;
+}
+/* Off: the transition still runs (one frame), so nothing to animate. */
+:root[data-motion-themefx="off"]::view-transition-group(root),
+:root[data-motion-themefx="off"]::view-transition-old(root),
+:root[data-motion-themefx="off"]::view-transition-new(root) {
+  animation: none;
+  -webkit-mask-image: none; mask-image: none;
 }
 
 } /* prefers-reduced-motion */

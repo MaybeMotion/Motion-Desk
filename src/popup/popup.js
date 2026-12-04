@@ -7,7 +7,7 @@ const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const grid = $("themes"), swatches = $("swatches"), picker = $("picker");
 let filter = "all";
-let state = { theme: MD_DEFAULT, anim: true, compact: "off", trans: "slide", speed: "normal", font: "", hover: "pill", glow: "off", glass: false, polish: true, accent: null, daily: "off", custom: null, varsBy: null, rot: null, attrs: null, pool: null };
+let state = { theme: MD_DEFAULT, anim: true, compact: "off", trans: "slide", themefx: "circle", speed: "normal", font: "", hover: "pill", glow: "off", glass: false, polish: true, accent: null, daily: "off", custom: null, varsBy: null, rot: null, attrs: null, pool: null };
 // Transitions "Random" picks from (content.js chooses one per page load).
 const TRANSITIONS = ["slide", "fade", "zoom", "circle", "wipe", "wave", "split", "tilt", "spring", "flip", "drop", "swoop", "unfold", "glide"];
 
@@ -119,7 +119,7 @@ function derive() {
   state.varsBy = Object.keys(varsBy).length ? varsBy : null;
   // Ready-made data-motion-* attributes for content.js (empty = removed).
   state.attrs = {
-    anim: state.anim ? "on" : "off", compact: state.compact, trans: state.trans, speed: state.speed,
+    anim: state.anim ? "on" : "off", compact: state.compact, trans: state.trans, themefx: state.themefx === "circle" ? "" : state.themefx, speed: state.speed,
     font: state.font, hover: state.hover === "pill" ? "" : state.hover, glow: state.glow === "off" ? "" : state.glow, glass: state.glass ? "on" : "", polish: state.polish === false ? "off" : "",
   };
   state.pool = state.trans === "random" ? TRANSITIONS : null;
@@ -168,7 +168,7 @@ function swatch(color, label) {
   b.addEventListener("click", () => set({ accent: color }));
   return b;
 }
-const segs = { trans: $("trans"), speed: $("speed"), font: $("font"), hover: $("hover"), compact: $("compact"), glow: $("glow") };
+const segs = { trans: $("trans"), themefx: $("themefx"), speed: $("speed"), font: $("font"), hover: $("hover"), compact: $("compact"), glow: $("glow") };
 
 function render() {
   const shown = state.theme === "off" ? MD_DEFAULT : today();

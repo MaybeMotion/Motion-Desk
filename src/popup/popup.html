@@ -88,7 +88,7 @@
   <h2 id="t-look">Look</h2>
   <div class="row"><span>Font</span>
     <div class="seg" id="font" role="radiogroup" aria-label="Font">
-      <button type="button" data-v="">Zoho</button><button type="button" data-v="segoe" style="font-family:'Segoe UI'">Segoe</button><button type="button" data-v="bahnschrift" style="font-family:Bahnschrift">Bahn</button><button type="button" data-v="sitka" style="font-family:'Sitka Text'">Sitka</button><button type="button" data-v="cascadia" style="font-family:'Cascadia Mono'">Mono</button>
+      <button type="button" data-v="">Zoho</button><button type="button" data-v="segoe" style="font-family:'Segoe UI',-apple-system,system-ui">Segoe</button><button type="button" data-v="bahnschrift" style="font-family:Bahnschrift,'Avenir Next',sans-serif">Bahn</button><button type="button" data-v="sitka" style="font-family:'Sitka Text','Iowan Old Style',Charter,Georgia,serif">Sitka</button><button type="button" data-v="cascadia" style="font-family:'Cascadia Mono',ui-monospace,Menlo,monospace">Mono</button>
     </div>
   </div>
   <div class="row"><span>Density</span>
@@ -104,7 +104,7 @@
   <label class="row"><span>Glass menus</span><input id="glass" type="checkbox" role="switch"></label>
 </section>
 
-<p class="note">Your own themes in <code>%APPDATA%\Motion\themes</code> appear here after rebuilding MotionDesk (<code>cargo run</code>) and reloading the extension.</p>
+<p class="note">Your own themes in <code>%APPDATA%\Motion\themes</code> (Windows) or <code>~/Library/Application Support/Motion/themes</code> (Mac) appear here after rebuilding MotionDesk (<code>cargo run</code>) and reloading the extension.</p>
 <script src="themes.js"></script>
 <script src="popup.js"></script>
 </body>

@@ -5,7 +5,7 @@ body {
   margin: 0;
   width: 380px;
   padding: 14px 14px 12px;
-  font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif;
   color: var(--md-text);
   background: var(--md-bg);
   transition: background-color var(--md-dur) var(--md-ease-out), color var(--md-dur) var(--md-ease-out);
@@ -138,7 +138,7 @@ label.row { cursor: pointer; }
 .seg button[aria-checked="true"] { background: var(--md-bg); color: var(--md-text); box-shadow: var(--md-shadow-sm); }
 
 .note { margin: 12px 2px 0; font-size: 11px; color: var(--md-text-faint); }
-code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.5px; color: var(--md-text-muted); }
+code { font-family: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace; font-size: 10.5px; color: var(--md-text-muted); }
 :focus-visible { outline: 2px solid var(--md-accent-ring); outline-offset: 1px; }
 
 [data-motion-anim="off"] *, [data-motion-anim="off"] *::after, [data-motion-anim="off"] *::before { transition: none !important; animation: none !important; }

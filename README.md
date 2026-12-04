@@ -13,6 +13,11 @@ cargo run -p motiondesk-build -- --zip     # release build + MotionDesk-<version
 cargo run -p motiondesk-build -- --strict  # treat contrast warnings / bad user themes as errors
 ```
 
+On macOS/Linux the same commands work in Terminal (needs Rust from
+<https://rustup.rs>). Either way, clone
+[Motion-Shared](https://github.com/MaybeMotion/Motion-Shared) next to this
+repo as `MotionShared/` (the build reads `../MotionShared/motion-theme`).
+
 Each build prints the content script and stylesheet sizes, how many Zoho
 variables were mapped, and any WCAG AA contrast warnings.
 
@@ -85,7 +90,8 @@ themes show them as sent; "view in light background" is respected.
 
 ## Add a theme
 
-Drop a Motion theme file into `%APPDATA%\Motion\themes\my-theme.toml` (same
+Drop a Motion theme file into `%APPDATA%\Motion\themes\my-theme.toml`
+(macOS: `~/Library/Application Support/Motion/themes/`) (same
 format as `MotionShared/motion-theme/themes/*.toml`), rebuild, and reload the
 extension. Built-in and user themes appear in the popup automatically. A theme
 missing a token is skipped with a warning naming the field.

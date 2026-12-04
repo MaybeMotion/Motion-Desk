@@ -78,3 +78,4 @@ https://static.zohocdn.com/helpcenter/zhelpcenter/css/CommunityCategoryTreeViewC
 # Zoho's rich-text editor ships its CSS inside this script (webpack css-loader
 # strings with hard-coded colours); the build extracts and re-themes it.
 https://static.zohocdn.com/zoho-desk-editor/EV5.5.1/js/ZohoDeskEditor.js
+https://static.zohocdn.com/helpcenter/zhelpcenter/css/styles.f426ec00e26ab3185856_.ltr.css

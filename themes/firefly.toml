@@ -1,0 +1,23 @@
+# Firefly - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Firefly"
+mode = "dark"
+
+[colors]
+background           = "#0D120C"
+surface              = "#182116"
+text                 = "#EEF5E6"
+text_muted           = "#AFBFA2"
+text_faint           = "#86977A"
+accent               = "#D7F25C"
+on_accent            = "#121A04"
+selection            = "#D7F25C24"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#DDEBBE"
+border               = "#FFFFFF12"
+danger               = "#FF7A66"
+success              = "#7BE38B"
+
+[style]
+corner_radius = 14
+glass_opacity = 0.72
+shadow        = 0.55

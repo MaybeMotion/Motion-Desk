@@ -6,7 +6,7 @@
 (() => {
 const d = document.documentElement;
 if (!d) return;
-const K = "motiondesk";
+const K = "motiondesk", J = JSON.stringify;
 // Theme of the day: rot is the list to rotate through, one per calendar day.
 const pick = (s) => s.rot && s.rot.length ? s.rot[Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) % s.rot.length] : s.theme || "__DEFAULT_THEME__";
 // "Random" transition: a different one from the pool on each page load.
@@ -18,8 +18,9 @@ s = s || {};
 const t = pick(s);
 const a = { anim: s.anim === false ? "off" : "on", compact: s.compact ? "on" : "off", ...s.attrs, theme: t === "off" ? "" : t };
 if (a.trans === "random") a.trans = tr || (tr = rnd(s));
-for (const n of [...h.attributes]) if (n.name.startsWith("data-motion-") && !a[n.name.slice(12)]) h.removeAttribute(n.name);
-for (const k in a) if (a[k]) h.setAttribute("data-motion-" + k, a[k]);
+const P = "data-motion-";
+for (const n of [...h.attributes]) if (n.name.startsWith(P) && !a[n.name.slice(12)]) h.removeAttribute(n.name);
+for (const k in a) if (a[k]) h.setAttribute(P + k, a[k]);
 // Colour overrides for this theme (custom accent, your own theme): clear
 // the previous ones, then set the new ones.
 const st = h.style;
@@ -31,23 +32,23 @@ for (const k in v) st.setProperty("--md-" + k, v[k]);
 const all = (doc, s) => {
 apply(doc, s);
 for (const f of doc.querySelectorAll("iframe")) {
-try { all(f.contentDocument, s); } catch (e) {}
+try { all(f.contentDocument, s); } catch {}
 }
 };
 const save = (s) => {
-try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {}
+try { localStorage.setItem(K, J(s)); } catch {}
 };
 let top = false;
-try { top = window.top === window || !window.top.document; } catch (e) { top = true; }
+try { top = window.top === window || !window.top.document; } catch { top = true; }
 // 1. Synchronous: last settings cached in this origin's localStorage, so the
 //    very first paint is already themed (no flash of Zoho's own colours).
 let cur = null;
-try { cur = JSON.parse(localStorage.getItem(K)); } catch (e) {}
+try { cur = JSON.parse(localStorage.getItem(K)); } catch {}
 apply(document, cur);
 // 2. Authoritative copy from chrome.storage (async, normally < 1 frame).
 chrome.storage.local.get(K, (r) => {
 const s = r && r[K];
-if (!s || JSON.stringify(s) === JSON.stringify(cur)) return;
+if (!s || J(s) == J(cur)) return;
 cur = s;
 apply(document, s);
 save(s);
@@ -56,15 +57,18 @@ save(s);
 //    same-origin frames together, inside a view transition when the colours
 //    change, so everything is revealed in one smooth circle.
 chrome.storage.onChanged.addListener((c, area) => {
-if (area !== "local" || !c[K] || !top) return;
+if (area != "local" || !c[K] || !top) return;
 const s = c[K].newValue || {};
 const o = cur || {};
 cur = s;
 tr = null;
 save(s);
 const go = () => all(document, s);
-const t = pick(s);
-if (document.startViewTransition && s.anim !== false && (pick(o) !== t || JSON.stringify(o.varsBy) !== JSON.stringify(s.varsBy)) && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(go);
-else go();
+// No view transition in a hidden tab (it can't render, so it times out and
+// the change would be lost); if one is skipped or fails, apply directly.
+if (document.startViewTransition && s.anim !== false && !document.hidden && (pick(o) != pick(s) || J(o.varsBy) != J(s.varsBy)) && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+const v = document.startViewTransition(go);
+v.ready.catch(go); v.finished.catch(go);
+} else go();
 });
 })();

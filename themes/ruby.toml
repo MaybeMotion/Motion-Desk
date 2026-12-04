@@ -1,0 +1,23 @@
+# Ruby - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Ruby"
+mode = "dark"
+
+[colors]
+background           = "#170A0E"
+surface              = "#26131A"
+text                 = "#FBECEF"
+text_muted           = "#D2A9B3"
+text_faint           = "#AC808B"
+accent               = "#FF5C7A"
+on_accent            = "#1A0509"
+selection            = "#FF5C7A24"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#F2C7D0"
+border               = "#FFFFFF14"
+danger               = "#FF8A5C"
+success              = "#4ED79A"
+
+[style]
+corner_radius = 12
+glass_opacity = 0.74
+shadow        = 0.55

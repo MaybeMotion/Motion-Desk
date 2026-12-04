@@ -7,9 +7,9 @@ const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const grid = $("themes"), swatches = $("swatches"), picker = $("picker");
 let filter = "all";
-let state = { theme: MD_DEFAULT, anim: true, compact: "off", trans: "slide", speed: "normal", font: "", hover: "pill", glow: "off", glass: false, accent: null, daily: "off", custom: null, varsBy: null, rot: null, attrs: null, pool: null };
+let state = { theme: MD_DEFAULT, anim: true, compact: "off", trans: "slide", speed: "normal", font: "", hover: "pill", glow: "off", glass: false, polish: true, accent: null, daily: "off", custom: null, varsBy: null, rot: null, attrs: null, pool: null };
 // Transitions "Random" picks from (content.js chooses one per page load).
-const TRANSITIONS = ["slide", "fade", "zoom", "circle", "wipe", "wave", "split", "tilt", "spring"];
+const TRANSITIONS = ["slide", "fade", "zoom", "circle", "wipe", "wave", "split", "tilt", "spring", "flip", "drop", "swoop", "unfold", "glide"];
 
 // ---- colour maths (mirrors build-tool/src/color.rs + tokens.rs) ---------
 const W = [1, 1, 1, 1], B = [0, 0, 0, 1];
@@ -120,7 +120,7 @@ function derive() {
   // Ready-made data-motion-* attributes for content.js (empty = removed).
   state.attrs = {
     anim: state.anim ? "on" : "off", compact: state.compact, trans: state.trans, speed: state.speed,
-    font: state.font, hover: state.hover === "pill" ? "" : state.hover, glow: state.glow === "off" ? "" : state.glow, glass: state.glass ? "on" : "",
+    font: state.font, hover: state.hover === "pill" ? "" : state.hover, glow: state.glow === "off" ? "" : state.glow, glass: state.glass ? "on" : "", polish: state.polish === false ? "off" : "",
   };
   state.pool = state.trans === "random" ? TRANSITIONS : null;
 }
@@ -189,6 +189,7 @@ function render() {
   $("reset-accent").hidden = !state.accent;
   $("anim").checked = state.anim;
   $("glass").checked = state.glass;
+  $("polish").checked = state.polish !== false;
   $("daily").value = state.daily;
   $("off").setAttribute("aria-pressed", String(state.theme === "off"));
   for (const [key, el] of Object.entries(segs)) for (const b of el.children) b.setAttribute("aria-checked", String(b.dataset.v === (state[key] || "")));
@@ -227,6 +228,7 @@ picker.addEventListener("input", () => set({ accent: picker.value }));
 $("reset-accent").addEventListener("click", () => set({ accent: null }));
 $("anim").addEventListener("change", () => set({ anim: $("anim").checked }));
 $("glass").addEventListener("change", () => set({ glass: $("glass").checked }));
+$("polish").addEventListener("change", () => set({ polish: $("polish").checked }));
 $("off").addEventListener("click", () => set({ theme: state.theme === "off" ? MD_DEFAULT : "off", daily: "off" }));
 $("c-bg").addEventListener("input", previewMaker);
 $("c-accent").addEventListener("input", previewMaker);

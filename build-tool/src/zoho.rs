@@ -57,6 +57,8 @@ pub struct Output {
 fn is_alt_mode(sel: &str) -> bool {
     const ALT: &[&str] = &[
         "data-desk-mode=dark", "data-desk-mode=\"dark\"", "data-desk-mode=pureDark", "data-desk-mode=\"pureDark\"",
+        // The help centre / Knowledge Base frame's own modes ([data-hc-theme]).
+        "data-hc-theme=dark", "data-hc-theme=\"dark\"", "data-hc-theme=pureDark", "data-hc-theme=\"pureDark\"",
         "NightMode", "nite-mode", "NavyMode", "zsGreenTheme", "zsYellowTheme", "zsRedTheme", "zcliq", ".zd-contrast",
     ];
     let sel = &sel.replace(":not(.zd-contrast)", "");
@@ -73,7 +75,7 @@ fn is_alt_mode(sel: &str) -> bool {
 
 /// Zoho Desk's own dark modes (values usable as a fallback).
 fn is_desk_dark(sel: &str) -> bool {
-    let dark_mode = ["data-desk-mode=dark", "data-desk-mode=\"dark\"", "data-desk-mode=pureDark", "data-desk-mode=\"pureDark\""]
+    let dark_mode = ["data-desk-mode=dark", "data-desk-mode=\"dark\"", "data-desk-mode=pureDark", "data-desk-mode=\"pureDark\"", "data-hc-theme=dark", "data-hc-theme=\"dark\"", "data-hc-theme=pureDark", "data-hc-theme=\"pureDark\""]
         .iter()
         .any(|a| sel.contains(a));
     let blue_or_any = !sel.contains("data-desk-theme=") || sel.contains("data-desk-theme=blue") || sel.contains("data-desk-theme=\"blue\"");
@@ -192,7 +194,9 @@ pub fn build(css_dir: &Path, cfg: &MapCfg) -> Result<Output, String> {
 
     for (name, list) in &decls {
         // Only variables something actually reads; the rest are dead weight.
-        if !referenced.contains(name) {
+        // A pinned variable is kept even if the snapshot has no rule reading
+        // it (it may be read from a stylesheet Zoho loads on demand).
+        if !referenced.contains(name) && !cfg.force.contains_key(name) {
             continue;
         }
         let best = &list[best_of(list)];

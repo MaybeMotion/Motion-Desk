@@ -1,0 +1,162 @@
+/* Hover effects. Popup → Row hover (data-motion-hover) picks the list-row
+   style; Popup → Hover polish (data-motion-polish, on unless "off") adds small
+   touches to the navigation, top bar, tabs and ticket cards.
+   All gated like the rest of the motion: the OS setting and the Animations
+   switch. Only transform / opacity (and background-position for Shine)
+   animate. Pill, Lift and Glow for the classic list live in 60-motion.css
+   and 80-custom.css. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+/* ---- Classic list rows -------------------------------------------------------
+   ::before is the hover pill, ::after the shadow layer (60-motion.css); the
+   styles below repurpose them. */
+
+/* Nudge: the row slides right and an accent bar grows on its left edge. */
+:where([data-motion-anim="on"][data-motion-hover="nudge"]) @sel(list.row):hover { transform: translateX(5px); }
+:where([data-motion-anim="on"][data-motion-hover="nudge"]) @sel(list.row)::after {
+  inset: 12px auto 12px 2px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--md-accent);
+  box-shadow: none;
+  transform: scaleY(0.2);
+  transition: opacity var(--md-dur) var(--md-ease-out), transform var(--md-dur-open) var(--md-ease-pop);
+}
+:where([data-motion-anim="on"][data-motion-hover="nudge"]) @sel(list.row):hover::after,
+:where([data-motion-anim="on"][data-motion-hover="nudge"]) @sel(motion.row_active)::after { opacity: 1; transform: none; }
+
+/* Outline: no fill, an accent ring draws around the row. */
+:where([data-motion-anim="on"][data-motion-hover="outline"]) @sel(list.row):hover { transform: none; }
+:where([data-motion-anim="on"][data-motion-hover="outline"]) @sel(list.row)::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--md-accent-ring);
+  transform: scale(0.985, 0.92);
+}
+:where([data-motion-anim="on"][data-motion-hover="outline"]) @sel(list.row)::after { box-shadow: none; }
+:where([data-motion-anim="on"][data-motion-hover="outline"]) @sel(motion.row_active)::before {
+  background: var(--md-sel);
+  box-shadow: inset 0 0 0 1.5px var(--md-accent);
+}
+
+/* Underline: a faint pill plus an accent line that sweeps in from the left. */
+:where([data-motion-anim="on"][data-motion-hover="underline"]) @sel(list.row):hover { transform: none; }
+:where([data-motion-anim="on"][data-motion-hover="underline"]) @sel(list.row)::after {
+  inset: auto 18px 3px 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--md-accent);
+  box-shadow: none;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: opacity var(--md-dur-fast) var(--md-ease-out), transform var(--md-dur-open) var(--md-ease-out);
+}
+:where([data-motion-anim="on"][data-motion-hover="underline"]) @sel(list.row):hover::after,
+:where([data-motion-anim="on"][data-motion-hover="underline"]) @sel(motion.row_active)::after { opacity: 1; transform: none; }
+
+/* Shine: the pill, plus a soft band of light that sweeps across once. */
+@keyframes md-shine { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+:where([data-motion-anim="on"][data-motion-hover="shine"]) @sel(list.row)::after {
+  box-shadow: none;
+  background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--md-text) 10%, transparent) 50%, transparent 62%) 130% 0 / 250% 100% no-repeat;
+}
+:where([data-motion-anim="on"][data-motion-hover="shine"]) @sel(list.row):hover::after {
+  animation: md-shine calc(750ms * var(--md-speed)) var(--md-ease-in-out) both;
+}
+
+/* ---- Table View rows -----------------------------------------------------------
+   Rows are flex containers whose cells are sticky with opaque backgrounds,
+   so anything drawn on the row goes in an overlay (::after) above the cells.
+   Every style (except Plain) fades the hover colour in instead of snapping. */
+:where([data-motion-anim="on"]:not([data-motion-hover="plain"])) :where(@sel(table.row)) > :where(@sel(hover.table_cell)) {
+  transition: background-color var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]:not([data-motion-hover="plain"])) :where(@sel(table.row)) {
+  transition: transform var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]:not([data-motion-hover="plain"])) :where(@sel(table.row))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--md-dur) var(--md-ease-out), transform var(--md-dur-open) var(--md-ease-pop);
+}
+:where([data-motion-anim="on"]:not([data-motion-hover="plain"])) :where(@sel(table.row)):hover::after { opacity: 1; }
+
+/* Pill (default): a soft accent edge on the left. */
+:where([data-motion-anim="on"]:not([data-motion-hover])) :where(@sel(table.row))::after {
+  inset: 8px auto 8px 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--md-accent);
+  transform: scaleY(0.3);
+}
+:where([data-motion-anim="on"]:not([data-motion-hover])) :where(@sel(table.row)):hover::after { transform: none; }
+/* Lift: rises with a shadow. */
+:where([data-motion-anim="on"][data-motion-hover="lift"]) :where(@sel(table.row)):hover { transform: translateY(-2px); z-index: 2; }
+:where([data-motion-anim="on"][data-motion-hover="lift"]) :where(@sel(table.row))::after { box-shadow: var(--md-shadow); }
+/* Glow: accent ring and halo, accent-tinted cells. */
+:where([data-motion-anim="on"][data-motion-hover="glow"]) :where(@sel(table.row))::after {
+  box-shadow: inset 0 0 0 1px var(--md-accent-ring), 0 6px 24px var(--md-accent-soft);
+}
+:where([data-motion-anim="on"][data-motion-hover="glow"]) :where(@sel(table.row)):hover > :where(@sel(hover.table_cell)):not(#\9) {
+  background-color: color-mix(in srgb, var(--md-accent) 12%, var(--md-bg));
+}
+/* Nudge: slides right with an accent bar. */
+:where([data-motion-anim="on"][data-motion-hover="nudge"]) :where(@sel(table.row)):hover { transform: translateX(4px); }
+:where([data-motion-anim="on"][data-motion-hover="nudge"]) :where(@sel(table.row))::after {
+  inset: 6px auto 6px 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--md-accent);
+  transform: scaleY(0.2);
+}
+:where([data-motion-anim="on"][data-motion-hover="nudge"]) :where(@sel(table.row)):hover::after { transform: none; }
+/* Outline: an accent ring around the row. */
+:where([data-motion-anim="on"][data-motion-hover="outline"]) :where(@sel(table.row))::after {
+  border-radius: var(--md-radius-sm);
+  box-shadow: inset 0 0 0 1.5px var(--md-accent-ring);
+}
+/* Underline: an accent line sweeps in from the left. */
+:where([data-motion-anim="on"][data-motion-hover="underline"]) :where(@sel(table.row))::after {
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--md-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+:where([data-motion-anim="on"][data-motion-hover="underline"]) :where(@sel(table.row)):hover::after { transform: none; }
+/* Shine: a band of light sweeps across once. */
+:where([data-motion-anim="on"][data-motion-hover="shine"]) :where(@sel(table.row))::after {
+  background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--md-text) 9%, transparent) 50%, transparent 60%) 130% 0 / 250% 100% no-repeat;
+}
+:where([data-motion-anim="on"][data-motion-hover="shine"]) :where(@sel(table.row)):hover::after {
+  animation: md-shine calc(800ms * var(--md-speed)) var(--md-ease-in-out) both;
+}
+
+/* ---- Hover polish (data-motion-polish, on unless "off") ------------------------ */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.nav_item), @sel(hover.top_tab), @sel(hover.card), @sel(hover.detail_tab)) {
+  transition: transform var(--md-dur) var(--md-ease-pop);
+}
+/* Navigation items slide a little towards the content. */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.nav_item)):hover { transform: translateX(3px); }
+/* Module tabs and ticket tabs rise a touch. */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.top_tab), @sel(hover.detail_tab)):hover { transform: translateY(-1px); }
+/* Top bar icons pop, then press in. */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.top_icon)) > * {
+  transition: transform var(--md-dur-open) var(--md-ease-pop);
+}
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.top_icon)):hover > * { transform: scale(1.14); }
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.top_icon)):active > * { transform: scale(0.92); transition-duration: var(--md-dur-fast); }
+/* Ticket cards lift with a soft shadow (the shadow is the card's own). */
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.card)) {
+  transition: transform var(--md-dur) var(--md-ease-out), box-shadow var(--md-dur) var(--md-ease-out);
+}
+:where([data-motion-anim="on"]:not([data-motion-polish="off"])) :where(@sel(hover.card)):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--md-shadow-sm);
+}
+
+} /* prefers-reduced-motion */

@@ -36,3 +36,11 @@
 "--zdt_twotoneIcon_primary_bg" = "pressed"
 "--zdt_twotoneIcon_secondary_bg" = "pressed"
 "--zdt_twotoneIcon_secondary_border" = "text-muted"
+# Same for the top bar icons (search, notifications, marketplace, settings):
+# their fill layer is a mid grey made for Zoho's dark bar, a dark blob on
+# light themes.
+"--zdt_topbaricon_path1_text" = "pressed"
+# Global search's header strip (around the search box): stayed Zoho's navy.
+"--zdt_searchheader_bg" = "surface"
+# Knowledge Base (help-centre frame) sidebar: same surface as the main sidebar.
+"--hct_lhs_bg" = "surface"

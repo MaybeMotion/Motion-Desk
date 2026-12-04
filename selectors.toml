@@ -36,8 +36,9 @@ content_light_bg = ".zd_v2-richtextcontent-whiteBg"
 body = "body[contenteditable=\"true\"][role=\"textbox\"]"
 
 [social]
-# Social "getting started" page container; Zoho's script paints it inline.
-onboarding = ".zd_v2-socialmodulecontainer-clrf8"
+# Social "getting started" page containers; Zoho's script paints them inline
+# (grey and white).
+onboarding = [".zd_v2-socialmodulecontainer-clrf8", ".zd_v2-socialmodulecontainer-clrf5"]
 
 [motion]
 # Zoho's popup layer for dropdowns/menus: inserted on open, removed on close.
@@ -52,7 +53,8 @@ tooltip = ".zd_v2-tooltip-tooltipcont"
 # Side panels and modal backdrops.
 drawer = ".zd_v2-drawer-container"
 backdrop = ".zd_v2-freezelayer-container"
-search = ".zd_v2-globalsearch-container"
+# The global search bar (not its full-screen container: see 60-motion.css).
+search = ".zd_v2-searchheader-container"
 # Zoho's React buttons.
 button = "button.zdr_button_tag"
 # List rows: hover / selected state classes (backgrounds painted by Zoho).
@@ -89,3 +91,22 @@ row = "tbody[data-id^=\"list_view_\"] > tr[data-id^=\"table_\"]"
 glow_surfaces = [".zd_v2-listpagelayout-container", ".zd_v2-conversationlist-listContainer"]
 # Floating surfaces that turn to frosted glass with "Glass menus".
 glass_surfaces = [".zd_v2-dropboxelement-subContainer", ".zd_v2-tooltip-tooltipcont", ".zde_dd_popup", ".KB_Editor_common_DropDown", ".zd_v2-popover-popup"]
+
+[wms]
+# Bottom toolbar (My Pins, Chats, Live Chat ...). Zoho paints it a fixed
+# dark grey from its own stylesheet, outside the variable system.
+bar = "#wmstoolbar"
+menus = [".wms-mainui", ".wms-menucontainer", "[class*=\"_wms_menucontainer\"]", "[class*=\"_wms_menu_bar\"]"]
+
+[hover]
+# Table View cell (opaque, sticky: hover backgrounds are painted here).
+table_cell = "td.zd_v2-tableviewlist-tabledata"
+# Left navigation items (module menu and the views list).
+nav_item = [".zd_v2-menulist-menu", ".zd_v2-menutreepopup-tree"]
+# Top bar: module tabs and the icon buttons (search, notifications ...).
+top_tab = ".zd_v2-topmenu-menuItem"
+top_icon = ".zd_v2-topbaricon-item"
+# Ticket cards in the ticket view's left list (and Kanban).
+card = ".zd_v2-kanbanlistitem-container"
+# Tabs in a ticket (Conversation, Resolution, Time Entry ...).
+detail_tab = ".zd_v2-detailviewcommon-tab"

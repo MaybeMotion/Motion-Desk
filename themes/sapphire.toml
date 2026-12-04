@@ -1,0 +1,23 @@
+# Sapphire - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Sapphire"
+mode = "dark"
+
+[colors]
+background           = "#0A1020"
+surface              = "#132038"
+text                 = "#E8F0FF"
+text_muted           = "#A2B4D6"
+text_faint           = "#7B8EB4"
+accent               = "#5B9DFF"
+on_accent            = "#06101F"
+selection            = "#5B9DFF24"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#C4D7F7"
+border               = "#FFFFFF14"
+danger               = "#FF6B7D"
+success              = "#45D49A"
+
+[style]
+corner_radius = 12
+glass_opacity = 0.74
+shadow        = 0.5

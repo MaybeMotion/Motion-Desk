@@ -1,0 +1,23 @@
+# Slate - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Slate"
+mode = "dark"
+
+[colors]
+background           = "#14181D"
+surface              = "#1F252D"
+text                 = "#E6EBF0"
+text_muted           = "#A4AEBA"
+text_faint           = "#7F8A97"
+accent               = "#7FB8D4"
+on_accent            = "#0B1419"
+selection            = "#7FB8D424"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#CBD8E2"
+border               = "#FFFFFF14"
+danger               = "#F2706B"
+success              = "#5CCB8F"
+
+[style]
+corner_radius = 10
+glass_opacity = 0.8
+shadow        = 0.45

@@ -1,0 +1,23 @@
+# Rose - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Rose"
+mode = "light"
+
+[colors]
+background           = "#FFF6F7"
+surface              = "#FBE7EA"
+text                 = "#2E1A1F"
+text_muted           = "#6B4C53"
+text_faint           = "#94737A"
+accent               = "#C2356B"
+on_accent            = "#FFFFFF"
+selection            = "#C2356B1C"
+selection_text       = "#2E1A1F"
+selection_text_muted = "#5D3F46"
+border               = "#0000001A"
+danger               = "#C0293A"
+success              = "#2C8152"
+
+[style]
+corner_radius = 14
+glass_opacity = 0.86
+shadow        = 0.3

@@ -1,0 +1,23 @@
+# Obsidian - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Obsidian"
+mode = "dark"
+
+[colors]
+background           = "#0B0B0F"
+surface              = "#17171E"
+text                 = "#EDEDF2"
+text_muted           = "#A3A3B2"
+text_faint           = "#80808F"
+accent               = "#E4E4EE"
+on_accent            = "#0B0B0F"
+selection            = "#E4E4EE24"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#CFCFDA"
+border               = "#FFFFFF12"
+danger               = "#FF6B6B"
+success              = "#4ED79A"
+
+[style]
+corner_radius = 12
+glass_opacity = 0.72
+shadow        = 0.6

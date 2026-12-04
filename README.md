@@ -219,10 +219,12 @@ keyframes, so no mask remains once it finishes.
 
 ## Themes
 
-29 themes: the 9 Motion built-ins, plus MotionDesk's own 20 in `themes/`
+39 themes: the 9 Motion built-ins, plus MotionDesk's own 30 in `themes/`
 (same TOML format, parsed by `motion-theme`): Twilight, Volcano, Deep Sea,
-Matcha, Neon, Espresso, Plum, Glacier, Copper, Lagoon, Carbon, Cherry
-(dark) and Paper, Citrus, Mint, Lavender, Peach, Sky, Sand, Chalk (light).
+Matcha, Neon, Espresso, Plum, Glacier, Copper, Lagoon, Carbon, Cherry,
+Obsidian, Nebula, Sapphire, Ruby, Slate, Firefly (dark) and Paper, Citrus,
+Mint, Lavender, Peach, Sky, Sand, Chalk, Linen, Rose, Seafoam, Porcelain
+(light).
 A file in `%APPDATA%\Motion\themes` with the same name overrides one.
 
 ## More popup options
@@ -242,11 +244,21 @@ A file in `%APPDATA%\Motion\themes` with the same name overrides one.
 - **Transitions**: Slide, Fade, Zoom, Circle, **Wipe** (soft swipe from the
   left), **Wave** (a soft ocean-wave edge washes down from the top, drifting
   sideways), **Split** (opens from the centre), **Tilt** (3D tilt into place),
-  **Spring** (bouncy pop-in) and **Random** (a different one each page load).
+  **Spring** (bouncy pop-in), **Flip** (3D card flip from the side), **Drop**
+  (falls into place with a bounce), **Swoop** (sweeps in from the right with a
+  slight turn), **Unfold** (unfolds downwards, rows fold out one by one),
+  **Glide** (slow diagonal drift) and **Random** (a different one each page
+  load).
   Each style only sets which keyframes/curves the shared rules use
   (`--md-kf-*`, `--md-ease-*`), so adding one is a few lines in
   `src/css/65-transitions.css`.
-- **Row hover**: Pill (default), Lift, Glow (accent ring), Plain (Zoho's own).
+- **Row hover**: Pill (default), Lift, Glow (accent ring), Nudge (slides right
+  with an accent bar), Outline (accent ring, no fill), Line (accent underline
+  sweeps in), Shine (a band of light sweeps across), Plain (Zoho's own). All
+  of them also work in Table View (`src/css/85-hover.css`), drawn in an
+  overlay above Table View's opaque sticky cells.
+- **Hover polish** (on by default): navigation items slide, module and ticket
+  tabs rise, top bar icons pop, ticket cards lift.
 - **Density**: Roomy / Cozy (58px rows) / Compact (46px).
 - **Ambient glow**: Off / Soft / Vivid pools of accent light behind lists and
   tickets (a static background, painted once).
@@ -255,3 +267,13 @@ A file in `%APPDATA%\Motion\themes` with the same name overrides one.
 
 The popup stores the finished `data-motion-*` attributes (`attrs`), so the
 content script applies whatever it's given; new options don't grow it.
+
+## Known Zoho pitfalls
+
+- Never leave a `transform` (or `opacity` < 1, `filter` ...) on a Zoho
+  container after an animation: it becomes a stacking context and traps the
+  z-index of everything inside. Every animation uses fill-mode `backwards`,
+  and the full-screen global search container is never animated (only its
+  search bar), or its results paint under the ticket list.
+- The theme switch skips the View Transition in a hidden tab (it can't render
+  there, times out, and the change would be lost).

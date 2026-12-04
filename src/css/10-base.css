@@ -18,3 +18,9 @@
   outline: 2px solid var(--md-accent-ring);
   outline-offset: 1px;
 }
+
+/* The page canvas behind Zoho's app (visible where the bottom toolbar sits
+   before it loads, or if it never does): the theme background, not grey. */
+:root[data-motion-theme]:has(> body.desk_body_element) {
+  background-color: var(--md-bg);
+}

@@ -69,7 +69,7 @@
   <label class="row"><span>Animations</span><input id="anim" type="checkbox" role="switch"></label>
   <div class="stack"><span>Page transitions</span>
     <div class="seg grid" id="trans" role="radiogroup" aria-label="Page transitions">
-      <button type="button" data-v="slide">Slide</button><button type="button" data-v="fade">Fade</button><button type="button" data-v="zoom">Zoom</button><button type="button" data-v="circle">Circle</button><button type="button" data-v="wipe">Wipe</button><button type="button" data-v="wave">Wave</button><button type="button" data-v="split">Split</button><button type="button" data-v="tilt">Tilt</button><button type="button" data-v="spring">Spring</button><button type="button" data-v="random" title="A different transition on each page load">Random</button>
+      <button type="button" data-v="slide">Slide</button><button type="button" data-v="fade">Fade</button><button type="button" data-v="zoom">Zoom</button><button type="button" data-v="circle">Circle</button><button type="button" data-v="wipe">Wipe</button><button type="button" data-v="wave">Wave</button><button type="button" data-v="split">Split</button><button type="button" data-v="tilt">Tilt</button><button type="button" data-v="spring">Spring</button><button type="button" data-v="flip">Flip</button><button type="button" data-v="drop">Drop</button><button type="button" data-v="swoop">Swoop</button><button type="button" data-v="unfold">Unfold</button><button type="button" data-v="glide">Glide</button><button type="button" data-v="random" title="A different transition on each page load">Random</button>
     </div>
   </div>
   <div class="row"><span>Speed</span>
@@ -77,9 +77,9 @@
       <button type="button" data-v="relaxed">Relaxed</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="snappy">Snappy</button>
     </div>
   </div>
-  <div class="row"><span>Row hover</span>
-    <div class="seg" id="hover" role="radiogroup" aria-label="Row hover style">
-      <button type="button" data-v="pill">Pill</button><button type="button" data-v="lift">Lift</button><button type="button" data-v="glow">Glow</button><button type="button" data-v="plain">Plain</button>
+  <div class="stack"><span>Row hover</span>
+    <div class="seg grid" id="hover" role="radiogroup" aria-label="Row hover style">
+      <button type="button" data-v="pill">Pill</button><button type="button" data-v="lift">Lift</button><button type="button" data-v="glow">Glow</button><button type="button" data-v="nudge">Nudge</button><button type="button" data-v="outline">Outline</button><button type="button" data-v="underline">Line</button><button type="button" data-v="shine">Shine</button><button type="button" data-v="plain">Plain</button>
     </div>
   </div>
 </section>
@@ -102,6 +102,7 @@
     </div>
   </div>
   <label class="row"><span>Glass menus</span><input id="glass" type="checkbox" role="switch"></label>
+  <label class="row"><span>Hover polish <small class="hint">nav, tabs, icons, cards</small></span><input id="polish" type="checkbox" role="switch"></label>
 </section>
 
 <p class="note">Your own themes in <code>%APPDATA%\Motion\themes</code> (Windows) or <code>~/Library/Application Support/Motion/themes</code> (Mac) appear here after rebuilding MotionDesk (<code>cargo run</code>) and reloading the extension.</p>

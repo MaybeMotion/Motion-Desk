@@ -1,0 +1,23 @@
+# Seafoam - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Seafoam"
+mode = "light"
+
+[colors]
+background           = "#F3FBF8"
+surface              = "#E2F3EC"
+text                 = "#14302A"
+text_muted           = "#4A665F"
+text_faint           = "#728C85"
+accent               = "#0B7A66"
+on_accent            = "#FFFFFF"
+selection            = "#0B7A661C"
+selection_text       = "#14302A"
+selection_text_muted = "#3F5A53"
+border               = "#0000001A"
+danger               = "#C23B3B"
+success              = "#1F7F4C"
+
+[style]
+corner_radius = 12
+glass_opacity = 0.86
+shadow        = 0.28

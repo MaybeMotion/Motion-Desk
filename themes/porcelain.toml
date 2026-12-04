@@ -1,0 +1,23 @@
+# Porcelain - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Porcelain"
+mode = "light"
+
+[colors]
+background           = "#F7F9FC"
+surface              = "#E9EEF5"
+text                 = "#1B2230"
+text_muted           = "#4F5A6B"
+text_faint           = "#778296"
+accent               = "#3456D1"
+on_accent            = "#FFFFFF"
+selection            = "#3456D11C"
+selection_text       = "#1B2230"
+selection_text_muted = "#465166"
+border               = "#0000001A"
+danger               = "#C8323F"
+success              = "#21804C"
+
+[style]
+corner_radius = 12
+glass_opacity = 0.88
+shadow        = 0.25

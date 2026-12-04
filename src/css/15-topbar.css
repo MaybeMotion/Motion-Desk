@@ -11,3 +11,11 @@
 :where([data-motion-theme]) :where(@sel(app.logo_paths)) {
   fill: var(--md-text) !important;
 }
+
+/* Bottom toolbar: a theme surface with muted text, like the side menus. */
+:where([data-motion-theme]) :where(@sel(wms.bar)):not(#\9),
+:where([data-motion-theme]) :where(@sel(wms.bar)) :where(@sel(wms.menus)):not(#\9) {
+  background-color: var(--md-surface);
+  color: var(--md-text-muted);
+  border-color: var(--md-border);
+}

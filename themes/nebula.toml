@@ -1,0 +1,23 @@
+# Nebula - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Nebula"
+mode = "dark"
+
+[colors]
+background           = "#100B1E"
+surface              = "#1D1533"
+text                 = "#F1ECFF"
+text_muted           = "#B7A9DC"
+text_faint           = "#8F80B8"
+accent               = "#E58BFF"
+on_accent            = "#1A0B24"
+selection            = "#E58BFF24"
+selection_text       = "#FFFFFF"
+selection_text_muted = "#E2CCF2"
+border               = "#FFFFFF14"
+danger               = "#FF6F8E"
+success              = "#5BE0A8"
+
+[style]
+corner_radius = 16
+glass_opacity = 0.7
+shadow        = 0.55

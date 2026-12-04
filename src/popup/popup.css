@@ -146,5 +146,5 @@ code { font-family: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace; f
 
 /* A label above a wide control (the transitions grid). */
 .stack { display: flex; flex-direction: column; gap: 6px; padding: 5px 2px; }
-.seg.grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+.seg.grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .seg.grid button { padding: 4px 0; }

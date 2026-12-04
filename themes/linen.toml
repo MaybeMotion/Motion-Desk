@@ -1,0 +1,23 @@
+# Linen - MotionDesk extra theme (same format as MotionShared/motion-theme/themes).
+name = "Linen"
+mode = "light"
+
+[colors]
+background           = "#FAF6F0"
+surface              = "#F0E8DC"
+text                 = "#2A241D"
+text_muted           = "#62584B"
+text_faint           = "#8A7F70"
+accent               = "#B5552B"
+on_accent            = "#FFFFFF"
+selection            = "#B5552B1C"
+selection_text       = "#2A241D"
+selection_text_muted = "#544A3E"
+border               = "#0000001A"
+danger               = "#C2332F"
+success              = "#2F7D4A"
+
+[style]
+corner_radius = 10
+glass_opacity = 0.86
+shadow        = 0.28

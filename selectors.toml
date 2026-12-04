@@ -136,3 +136,13 @@ subject = ".zd_v2-subject-cursorPointer"
 status_label = ".zd_v2-ticketstatusdropdown-label"
 # Things whose corners follow the Corners option.
 rounded = [".zd_v2-dropboxelement-subContainer", ".zd_v2-rippleeffect-effect", ".zd_v2-kanbanlistitem-container", ".zd_v2-tooltip-tooltipcont", ".zd_v2-popover-popup", ".zd_v2-ticketstatusdropdown-label"]
+# Colour-coded picklist values (Sub Category tags ...): a filled chip, its grey
+# colour options, and Zoho's separate dark-grey fill.
+chip_filled = ".zd_v2-colorclass-bg_colored"
+# The selected item in a dropdown, filled with the accent colour.
+menu_item_active = [".zd_v2-listitem-activedefault", ".zd_v2-listitem-activeprimary"]
+# Colour picklist tags (Table View's Sub Category column ...); "bold" is the
+# filled style: your chosen colour behind --zd-text-inverse text.
+chip_tag_bold = ".zd_v2-colorpicklisttag-tagVariant_bold"
+chip_grey = ".zd_v2-colorclass-color_grey"
+chip_darkgrey = ".zd_v2-colorclass-bg_darkgrey"

@@ -291,6 +291,10 @@ Details:
 - **Row lines**: Lines / Zebra / None. **Scrollbars**: Zoho / Thin / Hidden.
 - **Top bar accent**: Off / Line / Gradient / Glow.
 - Selected text is tinted with the accent.
+- Colour-coded picklist tags (Sub Category ...) keep your chosen colours but
+  pick black or white text from each tag's own colour, so dark tags stay
+  readable; Zoho's grey tags get a visible grey. Selected dropdown items use
+  the accent's text colour.
 
 Settings: **Randomise look** (keeps your theme), **Copy settings** / **Paste**
 (move your setup to another computer as a line of text), **Reset**.

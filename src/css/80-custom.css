@@ -156,13 +156,13 @@
    top edge: it reads as glass even with nothing behind it. The blur only
    exists while a menu is open. */
 :where([data-motion-glass]) :where(@sel(custom.glass_surfaces)):not(#\9) {
-  --md-gl-a: 0.55;
+  --md-gl-a: 0.42;
   --md-gl-tint: var(--md-elevated);
   --md-gl-blur: 24px;
-  --md-gl-edge: color-mix(in srgb, #fff 16%, transparent);
+  --md-gl-edge: color-mix(in srgb, #fff 24%, transparent);
   --md-gl-glow: 0 0 0 transparent;
   background-color: rgb(from var(--md-gl-tint) r g b / var(--md-gl-a));
-  background-image: linear-gradient(160deg, color-mix(in srgb, #fff 9%, transparent), transparent 45%);
+  background-image: linear-gradient(160deg, color-mix(in srgb, #fff 14%, transparent), color-mix(in srgb, #fff 3%, transparent) 40%, transparent 70%);
   -webkit-backdrop-filter: blur(var(--md-gl-blur)) saturate(1.8);
   backdrop-filter: blur(var(--md-gl-blur)) saturate(1.8);
   border: 1px solid var(--md-gl-edge);

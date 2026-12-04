@@ -4,6 +4,40 @@
 /* Selected text uses the accent (always on while a theme is active). */
 :where([data-motion-theme]) ::selection { background: color-mix(in srgb, var(--md-accent) 38%, transparent); }
 
+/* ---- Colour-coded tags (always on while a theme is active) ----------------------
+   Picklist values with a colour (Sub Category ...) keep Zoho's own colours,
+   but Zoho's grey options are built from greys the theme remaps to its dark
+   surfaces, and their "inverse" text follows the theme's on-accent colour:
+   on a dark theme grey tags came out black with dark text. Greys get a
+   visible fill here, and every filled tag picks black or white text from its
+   own background's lightness (relative colour: l < 0.62 -> white). */
+:where([data-motion-theme]) :where(@sel(extras.chip_grey)):not(#\9) {
+  --local_color_bg: color-mix(in srgb, var(--md-text) 26%, var(--md-bg));
+  --local_color_border: color-mix(in srgb, var(--md-text) 40%, var(--md-bg));
+}
+:where([data-motion-theme]) :where(@sel(extras.chip_darkgrey)):not(#\9) {
+  --local_color_bg: color-mix(in srgb, var(--md-text) 40%, var(--md-bg));
+  background-color: var(--local_color_bg);
+}
+:where([data-motion-theme]) :where(@sel(extras.chip_filled), @sel(extras.chip_darkgrey)):not(#\9),
+:where([data-motion-theme]) :where(@sel(extras.chip_filled), @sel(extras.chip_darkgrey)) :where(*):not(#\9) {
+  color: oklch(from var(--local_color_bg) clamp(0, (0.62 - l) * 1000, 1) 0 0);
+}
+
+/* Colour picklist tags: Zoho writes white ("inverse") text on the chosen
+   colour, but the theme maps that inverse colour to its on-accent colour
+   (dark on a bright accent), so dark-coloured tags became unreadable. Text
+   is picked from the tag's own colour instead, and a faint edge keeps dark
+   tags visible on dark themes. */
+:where([data-motion-theme]) :where(@sel(extras.chip_tag_bold)):not(#\9) {
+  --tag_text_color: oklch(from var(--local_coloredchip_bg_color) clamp(0, (0.62 - l) * 1000, 1) 0 0);
+  --tag_border_color: color-mix(in srgb, var(--md-text) 18%, transparent);
+}
+
+/* The selected item in a dropdown is filled with the accent, but Zoho keeps
+   the normal text colour on it: unreadable on bright accents. */
+:where([data-motion-theme]) :where(@sel(extras.menu_item_active)):not(#\9) { color: var(--md-on-accent); }
+
 /* ---- Corners (data-motion-corners: sharp / round / pill) ------------------------- */
 :where([data-motion-corners="sharp"]) { --md-radius: 2px; --md-radius-sm: 2px; --md-radius-xs: 1px; }
 :where([data-motion-corners="round"]) { --md-radius: 16px; --md-radius-sm: 12px; --md-radius-xs: 8px; }

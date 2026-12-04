@@ -312,6 +312,7 @@ fn build(opts: &Opts) -> Result<String, String> {
         manifest_json["web_accessible_resources"] = serde_json::json!([{ "resources": ["motiondesk.css"], "matches": host_perms }]);
         if opts.inert {
             manifest_json["content_scripts"][0]["matches"] = serde_json::json!(["https://desk.zoho.uk/__motiondesk_inert__/*"]);
+            manifest_json["content_scripts"][1]["matches"] = serde_json::json!(["https://desk.zoho.uk/__motiondesk_inert__/*"]);
             manifest_json["name"] = serde_json::json!(format!("{} (dev, inert)", cfg.extension.name));
         }
     }
@@ -330,6 +331,7 @@ fn build(opts: &Opts) -> Result<String, String> {
     let write = |p: PathBuf, bytes: &[u8]| std::fs::write(&p, bytes).map_err(|e| format!("{}: {e}", p.display()));
     write(out.join("motiondesk.css"), stylesheet.as_bytes())?;
     write(out.join("content.js"), content.as_bytes())?;
+    write(out.join("scroll.js"), minify_js(&read(&root.join("src").join("scroll.js"))?).as_bytes())?;
     write(out.join("manifest.json"), manifest.as_bytes())?;
     write(popup_out.join("themes.js"), popup_data.as_bytes())?;
     if dev {

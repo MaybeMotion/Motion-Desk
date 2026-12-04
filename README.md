@@ -311,6 +311,12 @@ content script applies whatever it's given; new options don't grow it.
 
 ## Known Zoho pitfalls
 
+- Zoho's lists are virtualised: rows are created as they scroll into view.
+  A row entrance animation would replay on every one, so rows seemed to load
+  late. `src/scroll.js` (a second, tiny content script, top frame only, run
+  at document_idle) sets `data-motion-scrolled` on the first scroll and clears
+  it on any click or key press; row animations are skipped while it is set,
+  so only a freshly opened view animates in.
 - A `backdrop-filter` (or `isolation`, `filter` ...) on a container makes it a
   backdrop root and a stacking context: menus that open inside it (the list
   toolbar's Table View and saved-filter menus) can no longer blur the page

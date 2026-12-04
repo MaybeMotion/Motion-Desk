@@ -200,15 +200,19 @@
   animation: md-fade var(--md-dur-open) var(--md-ease-out) backwards;
 }
 
-/* Row wave order: the nth row waits n × step. Past 14, rows are below the
-   fold anyway and come in with the last group. */
+/* Row wave order: the nth row waits n × step. Past 11, rows come in with
+   the last group, so the whole list is in place within ~0.4 s. */
 :where([data-motion-anim="on"]) :where(@sel(pages.row_wrapper), @sel(table.row)) {
   &:nth-child(2) { --md-i: 1; }  &:nth-child(3) { --md-i: 2; }  &:nth-child(4) { --md-i: 3; }
   &:nth-child(5) { --md-i: 4; }  &:nth-child(6) { --md-i: 5; }  &:nth-child(7) { --md-i: 6; }
   &:nth-child(8) { --md-i: 7; }  &:nth-child(9) { --md-i: 8; }  &:nth-child(10) { --md-i: 9; }
-  &:nth-child(11) { --md-i: 10; } &:nth-child(12) { --md-i: 11; } &:nth-child(13) { --md-i: 12; }
-  &:nth-child(n+14) { --md-i: 13; }
+  &:nth-child(n+11) { --md-i: 10; }
 }
+
+/* Rows Zoho creates while you scroll appear at once (scroll.js sets
+   data-motion-scrolled on the first scroll; a click or key clears it). */
+:where([data-motion-scrolled]) :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)),
+:where([data-motion-scrolled]) :where(@sel(table.row)) { animation: none; }
 
 /* Flip turns rows on their left edge (unfold uses the shared top edge). */
 :where([data-motion-anim="on"][data-motion-trans="flip"]) :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)),

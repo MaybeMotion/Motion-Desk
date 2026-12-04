@@ -1,23 +1,19 @@
-// MotionDesk scroll helper (top frame). Two markers, set on the element that
-// scrolls (the ticket list), never on <html>: a change on <html> restyles the
-// whole page, which made the start of every scroll hitch.
-//  - data-motion-scrolling: on while a scroll is in progress, off at scrollend.
-//    Rows ignore the pointer meanwhile (85-hover.css), so rows sliding under a
-//    still mouse don't each start a hover effect.
-//  - data-motion-scrolled: on from the first scroll until a click or key
-//    press. Zoho's lists create rows as they scroll into view; those must not
-//    play the entrance animation (65-transitions.css). A click (opening a view,
-//    a ticket ...) clears it, so the next view still animates in.
+// MotionDesk scroll helper (top frame). Zoho's lists create rows as they
+// scroll into view; those must not play the entrance animation
+// (65-transitions.css). data-motion-scrolled goes on the element that
+// scrolled (never <html>: a change there restyles the whole page) at its first
+// scroll and stays until a click or key press, so the next view still animates
+// in. It is set once per scroll session, not per frame: an attribute that
+// flips at every scroll start / end (tried, to switch row hover off while
+// scrolling) restyled the list each time and made scrolling ~2x slower.
 (() => {
-const Q = "data-motion-scrolled", S = "data-motion-scrolling";
+const Q = "data-motion-scrolled";
 let el = null;
-const on = (t, n) => t.hasAttribute(n) || t.setAttribute(n, "");
 addEventListener("scroll", (e) => {
 const t = e.target;
-if (t.nodeType !== 1) return;
-if (el !== t) { el && el.removeAttribute(Q); el = t; }
-on(t, Q); on(t, S);
+if (t.nodeType !== 1 || (el === t && t.hasAttribute(Q))) return;
+el && el.removeAttribute(Q);
+(el = t).setAttribute(Q, "");
 }, { capture: true, passive: true });
-addEventListener("scrollend", (e) => e.target.nodeType === 1 && e.target.removeAttribute(S), true);
 for (const n of ["pointerdown", "keydown"]) addEventListener(n, () => el && el.removeAttribute(Q), true);
 })();

@@ -34,6 +34,20 @@
   --tag_border_color: color-mix(in srgb, var(--md-text) 18%, transparent);
 }
 
+/* Zoho's other two tag looks write the tag's own colour as text: a dark
+   colour (black, charcoal, navy ...) vanished on a dark theme. "subtle" tags
+   have a fill, so their text is picked from it like the bold ones; "minimal"
+   tags are an outline on the page, so their text and edge are the tag colour
+   mixed towards the theme's text colour: still tinted, always readable. */
+:where([data-motion-theme]) :where(@sel(extras.chip_tag_subtle)):not(#\9) {
+  --tag_text_color: oklch(from var(--local_coloredchip_bg_color) clamp(0, (0.62 - l) * 1000, 1) 0 0);
+  --tag_border_color: color-mix(in srgb, var(--md-text) 18%, transparent);
+}
+:where([data-motion-theme]) :where(@sel(extras.chip_tag_minimal)):not(#\9) {
+  --tag_text_color: color-mix(in oklab, var(--local_coloredchip_text_color, var(--local_coloredchip_bg_color)) 45%, var(--md-text));
+  --tag_border_color: color-mix(in oklab, var(--local_coloredchip_bg_color) 55%, var(--md-text));
+}
+
 /* The selected item in a dropdown is filled with the accent, but Zoho keeps
    the normal text colour on it: unreadable on bright accents. */
 :where([data-motion-theme]) :where(@sel(extras.menu_item_active)):not(#\9) { color: var(--md-on-accent); }

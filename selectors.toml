@@ -147,5 +147,9 @@ menu_item_active = [".zd_v2-listitem-activedefault", ".zd_v2-listitem-activeprim
 # Colour picklist tags (Table View's Sub Category column ...); "bold" is the
 # filled style: your chosen colour behind --zd-text-inverse text.
 chip_tag_bold = ".zd_v2-colorpicklisttag-tagVariant_bold"
+# The other two picklist tag looks: a tinted fill with the colour as text,
+# and an outline with the colour as text (no fill).
+chip_tag_subtle = ".zd_v2-colorpicklisttag-tagVariant_subtle"
+chip_tag_minimal = ".zd_v2-colorpicklisttag-tagVariant_minimal"
 chip_grey = ".zd_v2-colorclass-color_grey"
 chip_darkgrey = ".zd_v2-colorclass-bg_darkgrey"

@@ -80,10 +80,21 @@
   opacity: 0;
 }
 :where([data-motion-theme]:not([data-motion-hover="plain"])) :where(@sel(table.row)):hover::after { opacity: 1; }
-/* Every style tints the hovered row's cells with the accent; --md-hx is how much. */
-:where([data-motion-theme]:not([data-motion-hover="plain"])) :where(@sel(table.row)):hover > :where(@sel(hover.table_cell)):not(#\9) {
-  background-color: color-mix(in srgb, var(--md-accent) var(--md-hx, 11%), var(--md-bg));
+/* Every style tints the hovered row with the accent; --md-hx is how much.
+   The tint is one overlay layer (::before) that fades in, not a new
+   background on each of the row's cells: while you scroll, rows keep sliding
+   under the pointer, and repainting a dozen cells for each one made scrolling
+   visibly slower. Fading one layer is cheap. */
+:where([data-motion-theme]:not([data-motion-hover="plain"])) :where(@sel(table.row))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--md-accent) var(--md-hx, 11%), transparent);
+  opacity: 0;
 }
+:where([data-motion-theme]:not([data-motion-hover="plain"])) :where(@sel(table.row)):hover::before { opacity: 1; }
 
 /* Pill (default): a rounded accent-edged highlight. */
 :where(:root:not([data-motion-hover])) :where(@sel(table.row))::after {
@@ -136,8 +147,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
 /* Motion for the Table View looks: fades, the lift, the slide, the sweep. */
-:where([data-motion-anim="on"]:not([data-motion-hover="plain"])) :where(@sel(table.row)) > :where(@sel(hover.table_cell)) {
-  transition: background-color var(--md-dur) var(--md-ease-out);
+:where([data-motion-anim="on"]:not([data-motion-hover="plain"])) :where(@sel(table.row))::before {
+  transition: opacity var(--md-dur) var(--md-ease-out);
 }
 :where([data-motion-anim="on"]:not([data-motion-hover="plain"])) :where(@sel(table.row)) {
   transition: transform var(--md-dur) var(--md-ease-out);
@@ -243,10 +254,3 @@
   background-color: color-mix(in srgb, var(--md-accent) 12%, var(--md-bg));
   box-shadow: inset 4px 0 0 var(--md-accent);
 }
-
-/* ---- While scrolling (data-motion-scrolling, set on the list by scroll.js) ------
-   Rows ignore the pointer, so no row hovers while the list moves under a still
-   mouse; hover returns the moment scrolling stops. Without this every frame of
-   a scroll hovered a new row and started its hover effects (4x the frame time
-   on a slow machine). The scroll container itself still takes the wheel. */
-:where([data-motion-scrolling]) :where(@sel(table.row), @sel(list.row)) { pointer-events: none; }

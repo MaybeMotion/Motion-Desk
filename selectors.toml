@@ -85,6 +85,9 @@ roots = [".zohodesk_controlpanel", ".helpcenter_controlpanel", ".zohoim_controlp
 [table]
 # "Table View" list layout: one <tr> per record, directly in the list's tbody.
 row = "tbody[data-id^=\"list_view_\"] > tr[data-id^=\"table_\"]"
+# Zoho's virtualiser keeps ~20 rows in the DOM; empty divs above and below
+# them hold the height of the rows not drawn yet (blank while scrolling).
+spacer = "tbody[data-id^=\"list_view_\"] > div:empty"
 
 [custom]
 # Surfaces that get the ambient glow painted behind their (transparent) rows.

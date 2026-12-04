@@ -210,7 +210,7 @@
 }
 
 /* Rows Zoho creates while you scroll appear at once (scroll.js sets
-   data-motion-scrolled on the first scroll; a click or key clears it). */
+   data-motion-scrolled on the list that scrolled; a click or key clears it). */
 :where([data-motion-scrolled]) :where(@sel(pages.row_wrapper)) > :where(@sel(list.row)),
 :where([data-motion-scrolled]) :where(@sel(table.row)) { animation: none; }
 

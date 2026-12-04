@@ -243,3 +243,10 @@
   background-color: color-mix(in srgb, var(--md-accent) 12%, var(--md-bg));
   box-shadow: inset 4px 0 0 var(--md-accent);
 }
+
+/* ---- While scrolling (data-motion-scrolling, set on the list by scroll.js) ------
+   Rows ignore the pointer, so no row hovers while the list moves under a still
+   mouse; hover returns the moment scrolling stops. Without this every frame of
+   a scroll hovered a new row and started its hover effects (4x the frame time
+   on a slow machine). The scroll container itself still takes the wheel. */
+:where([data-motion-scrolling]) :where(@sel(table.row), @sel(list.row)) { pointer-events: none; }

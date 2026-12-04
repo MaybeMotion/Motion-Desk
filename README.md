@@ -311,12 +311,19 @@ content script applies whatever it's given; new options don't grow it.
 
 ## Known Zoho pitfalls
 
-- Zoho's lists are virtualised: rows are created as they scroll into view.
-  A row entrance animation would replay on every one, so rows seemed to load
-  late. `src/scroll.js` (a second, tiny content script, top frame only, run
-  at document_idle) sets `data-motion-scrolled` on the first scroll and clears
-  it on any click or key press; row animations are skipped while it is set,
-  so only a freshly opened view animates in.
+- Zoho's lists are virtualised: only ~20 rows exist in the DOM, and empty
+  spacer divs hold the height of the rest. Three things keep scrolling smooth:
+  - `src/scroll.js` (a second, tiny content script, top frame only, run at
+    document_idle) marks the element that scrolled, never `<html>`: an
+    attribute change on `<html>` restyles the whole page (~200 ms on a slow
+    machine), one on the list only restyles the list.
+    `data-motion-scrolled` stays until a click or key press and skips row
+    entrance animations, so rows created by scrolling appear at once.
+    `data-motion-scrolling` is cleared at `scrollend` and turns off pointer
+    events on rows, so hover effects don't re-trigger as rows slide under a
+    still pointer.
+  - The spacer divs (`table.spacer`) show faint skeleton rows, so a fast
+    scroll shows a loading list instead of blank space while Zoho catches up.
 - A `backdrop-filter` (or `isolation`, `filter` ...) on a container makes it a
   backdrop root and a stacking context: menus that open inside it (the list
   toolbar's Table View and saved-filter menus) can no longer blur the page

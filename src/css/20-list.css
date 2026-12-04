@@ -10,3 +10,20 @@
 :where([data-motion-theme]) :where(@sel(app.root)) {
   accent-color: var(--md-accent);
 }
+
+/* Table View placeholders. Zoho draws only the rows near the viewport and
+   fills the rest with empty spacer divs, so a fast scroll showed blank space
+   until the next rows were drawn. The spacers now show faint skeleton rows
+   (42px, Zoho's Table View row height): the list reads as "loading" rather
+   than empty, and real rows replace them in place. Static paint, no
+   animation, and only on the spacers, so it costs nothing per frame. */
+:where([data-motion-theme]) :where(@sel(table.spacer)) {
+  background-color: color-mix(in srgb, var(--md-text) 9%, transparent);
+  --md-sk: linear-gradient(transparent 15px, #000 15px 25px, transparent 25px);
+  mask:
+    var(--md-sk) 64px 0 / 26% 42px repeat-y,
+    var(--md-sk) 40% 0 / 13% 42px repeat-y,
+    var(--md-sk) 60% 0 / 9% 42px repeat-y,
+    var(--md-sk) 78% 0 / 11% 42px repeat-y,
+    linear-gradient(transparent 41px, #000 41px) 0 0 / 100% 42px repeat-y;
+}

@@ -84,7 +84,7 @@
   </div>
   <div class="stack"><span>Row hover</span>
     <div class="seg grid" id="hover" role="radiogroup" aria-label="Row hover style">
-      <button type="button" data-v="pill">Pill</button><button type="button" data-v="lift">Lift</button><button type="button" data-v="glow">Glow</button><button type="button" data-v="nudge">Nudge</button><button type="button" data-v="outline">Outline</button><button type="button" data-v="underline">Line</button><button type="button" data-v="shine">Shine</button><button type="button" data-v="plain">Plain</button>
+      <button type="button" data-v="pill">Pill</button><button type="button" data-v="lift">Lift</button><button type="button" data-v="glow">Glow</button><button type="button" data-v="nudge">Nudge</button><button type="button" data-v="outline">Outline</button><button type="button" data-v="underline">Line</button><button type="button" data-v="shine">Shine</button><button type="button" data-v="gradient">Gradient</button><button type="button" data-v="neon">Neon</button><button type="button" data-v="spotlight">Spotlight</button><button type="button" data-v="plain">Plain</button>
     </div>
   </div>
 </section>
@@ -101,13 +101,84 @@
       <button type="button" data-v="off">Roomy</button><button type="button" data-v="cozy">Cozy</button><button type="button" data-v="on">Compact</button>
     </div>
   </div>
-  <div class="row"><span>Ambient glow</span>
-    <div class="seg" id="glow" role="radiogroup" aria-label="Ambient glow">
-      <button type="button" data-v="off">Off</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="vivid">Vivid</button>
+  <div class="row"><span>Corners</span>
+    <div class="seg" id="corners" role="radiogroup" aria-label="Corners">
+      <button type="button" data-v="sharp">Sharp</button><button type="button" data-v="">Zoho</button><button type="button" data-v="round">Round</button><button type="button" data-v="pill">Pill</button>
     </div>
   </div>
-  <label class="row"><span>Glass menus</span><input id="glass" type="checkbox" role="switch"></label>
-  <label class="row"><span>Hover polish <small class="hint">nav, tabs, icons, cards</small></span><input id="polish" type="checkbox" role="switch"></label>
+</section>
+
+<section aria-labelledby="t-atmos">
+  <h2 id="t-atmos">Atmosphere</h2>
+  <div class="row"><span>Ambient glow</span>
+    <div class="seg" id="glow" role="radiogroup" aria-label="Ambient glow">
+      <button type="button" data-v="off">Off</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="vivid">Vivid</button><button type="button" data-v="intense">Intense</button>
+    </div>
+  </div>
+  <div class="stack"><span>Glow shape</span>
+    <div class="seg grid" id="glowstyle" role="radiogroup" aria-label="Glow shape">
+      <button type="button" data-v="">Corners</button><button type="button" data-v="aurora">Aurora</button><button type="button" data-v="spotlight">Spotlight</button><button type="button" data-v="mesh">Mesh</button><button type="button" data-v="horizon">Horizon</button><button type="button" data-v="halo">Halo</button><button type="button" data-v="split">Split</button>
+    </div>
+  </div>
+  <div class="stack"><span>Glow colours</span>
+    <div class="seg" id="glowtone" role="radiogroup" aria-label="Glow colours">
+      <button type="button" data-v="">Accent</button><button type="button" data-v="duo">Duo</button><button type="button" data-v="triad">Triad</button><button type="button" data-v="warm">Warm</button><button type="button" data-v="cool">Cool</button>
+    </div>
+  </div>
+  <div class="stack"><span>Texture</span>
+    <div class="seg" id="texture" role="radiogroup" aria-label="Texture">
+      <button type="button" data-v="">None</button><button type="button" data-v="grain">Grain</button><button type="button" data-v="dots">Dots</button><button type="button" data-v="grid">Grid</button><button type="button" data-v="lines">Lines</button>
+    </div>
+  </div>
+  <div class="stack"><span>Glass menus</span>
+    <div class="seg" id="glass" role="radiogroup" aria-label="Glass menus">
+      <button type="button" data-v="">Off</button><button type="button" data-v="on">Frost</button><button type="button" data-v="clear">Clear</button><button type="button" data-v="tint">Tint</button><button type="button" data-v="neon">Neon</button><button type="button" data-v="aurora">Aurora</button>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-details">
+  <h2 id="t-details">Details</h2>
+  <div class="stack"><span>Status badges</span>
+    <div class="seg" id="badge" role="radiogroup" aria-label="Status badges">
+      <button type="button" data-v="">Outline</button><button type="button" data-v="soft">Soft</button><button type="button" data-v="solid">Solid</button><button type="button" data-v="pill">Pill</button><button type="button" data-v="dot">Dot</button>
+    </div>
+  </div>
+  <div class="row"><span>Avatars</span>
+    <div class="seg" id="avatar" role="radiogroup" aria-label="Avatars">
+      <button type="button" data-v="">Circle</button><button type="button" data-v="squircle">Squircle</button><button type="button" data-v="square">Square</button>
+    </div>
+  </div>
+  <div class="row"><span>Row lines</span>
+    <div class="seg" id="rows" role="radiogroup" aria-label="Row lines">
+      <button type="button" data-v="">Lines</button><button type="button" data-v="zebra">Zebra</button><button type="button" data-v="borderless">None</button>
+    </div>
+  </div>
+  <div class="row"><span>Scrollbars</span>
+    <div class="seg" id="scroll" role="radiogroup" aria-label="Scrollbars">
+      <button type="button" data-v="">Zoho</button><button type="button" data-v="thin">Thin</button><button type="button" data-v="hidden">Hidden</button>
+    </div>
+  </div>
+  <div class="row"><span>Top bar accent</span>
+    <div class="seg" id="topline" role="radiogroup" aria-label="Top bar accent">
+      <button type="button" data-v="">Off</button><button type="button" data-v="line">Line</button><button type="button" data-v="gradient">Gradient</button><button type="button" data-v="glow">Glow</button>
+    </div>
+  </div>
+  <label class="row"><span>Hover polish <small class="hint">buttons, icons, badges, menus</small></span><input id="polish" type="checkbox" role="switch"></label>
+</section>
+
+<section aria-labelledby="t-settings">
+  <h2 id="t-settings">Settings</h2>
+  <div class="row-actions">
+    <button id="surprise" class="pill" type="button" title="Randomise transitions, hover, glow, glass and details (keeps your theme)">Randomise look</button>
+    <button id="export" class="pill" type="button" title="Copy all settings, to paste on another computer">Copy settings</button>
+    <button id="import" class="pill" type="button">Paste…</button>
+    <button id="reset" class="pill" type="button" title="Back to the defaults (keeps your custom theme)">Reset</button>
+  </div>
+  <div id="import-box" class="stack" hidden>
+    <textarea id="import-text" rows="3" placeholder="Paste copied settings here" spellcheck="false"></textarea>
+    <div class="row-actions"><span id="import-msg" class="hint"></span><button id="import-apply" class="pill primary" type="button">Apply</button></div>
+  </div>
 </section>
 
 <p class="note">Your own themes in <code>%APPDATA%\Motion\themes</code> (Windows) or <code>~/Library/Application Support/Motion/themes</code> (Mac) appear here after rebuilding MotionDesk (<code>cargo run</code>) and reloading the extension.</p>

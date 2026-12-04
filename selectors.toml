@@ -96,7 +96,7 @@ glow_headers = [".zd_v2-listheader-container", "td.zd_v2-tableviewpage-tablehead
 glow_head_cells = "td.zd_v2-tableviewpage-tablehead"
 glow_sticky_cell = "td.zd_v2-tableviewlist-firstnode"
 # Floating surfaces that turn to frosted glass with "Glass menus".
-glass_surfaces = [".zd_v2-dropboxelement-subContainer", ".zd_v2-tooltip-tooltipcont", ".zde_dd_popup", ".KB_Editor_common_DropDown", ".zd_v2-popover-popup"]
+glass_surfaces = [".zd_v2-dropboxelement-subContainer", ".zd_v2-tooltip-tooltipcont", ".zde_dd_popup", ".KB_Editor_common_DropDown", ".zd_v2-popover-popup", ".zd_v2-drawer-container"]
 
 [wms]
 # Bottom toolbar (My Pins, Chats, Live Chat ...). Zoho paints it a fixed
@@ -130,3 +130,9 @@ status = ".zd_v2-statusdropdown-container"
 avatar = ".zd_v2-avatar-avatar"
 # Ticket subjects in the lists.
 subject = ".zd_v2-subject-cursorPointer"
+
+[extras]
+# The coloured box inside each ticket status badge (its border is the status colour).
+status_label = ".zd_v2-ticketstatusdropdown-label"
+# Things whose corners follow the Corners option.
+rounded = [".zd_v2-dropboxelement-subContainer", ".zd_v2-rippleeffect-effect", ".zd_v2-kanbanlistitem-container", ".zd_v2-tooltip-tooltipcont", ".zd_v2-popover-popup", ".zd_v2-ticketstatusdropdown-label"]

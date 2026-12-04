@@ -1,0 +1,75 @@
+/* Extra looks from the popup's "Details" section. Each is an attribute on
+   <html>; without it none of these selectors match. None of them animate. */
+
+/* Selected text uses the accent (always on while a theme is active). */
+:where([data-motion-theme]) ::selection { background: color-mix(in srgb, var(--md-accent) 38%, transparent); }
+
+/* ---- Corners (data-motion-corners: sharp / round / pill) ------------------------- */
+:where([data-motion-corners="sharp"]) { --md-radius: 2px; --md-radius-sm: 2px; --md-radius-xs: 1px; }
+:where([data-motion-corners="round"]) { --md-radius: 16px; --md-radius-sm: 12px; --md-radius-xs: 8px; }
+:where([data-motion-corners="pill"]) { --md-radius: 22px; --md-radius-sm: 18px; --md-radius-xs: 999px; }
+:where([data-motion-corners]) :where(@sel(extras.rounded)):not(#\9) { border-radius: var(--md-radius-sm); }
+:where([data-motion-corners]) :where(@sel(hover.button), @sel(extras.status_label)):not(#\9) { border-radius: var(--md-radius-xs); }
+
+/* ---- Avatars (data-motion-avatar: squircle / square) ----------------------------- */
+:where([data-motion-avatar="squircle"]) :where(@sel(hover.avatar)):not(#\9) { border-radius: 32%; }
+:where([data-motion-avatar="square"]) :where(@sel(hover.avatar)):not(#\9) { border-radius: 4px; }
+
+/* ---- Status badges (data-motion-badge: soft / solid / pill / dot) ----------------
+   Zoho draws an outlined box in the status colour (its currentColor). */
+:where([data-motion-badge]) :where(@sel(extras.status_label)):not(#\9) { border-radius: 999px; padding-inline: 10px; }
+:where([data-motion-badge="soft"]) :where(@sel(extras.status_label)):not(#\9) {
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+  border-color: transparent;
+}
+:where([data-motion-badge="solid"]) :where(@sel(extras.status_label)):not(#\9) {
+  background-color: currentColor;
+  border-color: transparent;
+}
+:where([data-motion-badge="solid"]) :where(@sel(extras.status_label)) > :where(*):not(#\9) { color: #fff; }
+:where([data-motion-badge="dot"]) :where(@sel(extras.status_label)):not(#\9) {
+  background-color: transparent;
+  border-color: transparent;
+  padding-inline: 4px;
+}
+:where([data-motion-badge="dot"]) :where(@sel(extras.status_label))::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ---- Row lines (data-motion-rows: zebra / borderless) --------------------------- */
+:where([data-motion-rows="zebra"]) :where(@sel(table.row)):nth-child(even):not(:hover) > :where(@sel(hover.table_cell)):not(#\9) {
+  background-color: color-mix(in srgb, var(--md-text) 4%, var(--md-bg));
+}
+:where([data-motion-rows="zebra"]) :where(@sel(list.row)):nth-child(even):not(#\9) {
+  background-color: color-mix(in srgb, var(--md-text) 3.5%, transparent);
+}
+:where([data-motion-rows="borderless"]) :where(@sel(table.row)) > :where(td):not(#\9),
+:where([data-motion-rows="borderless"]) :where(@sel(list.row)):not(#\9) {
+  border-bottom-color: transparent;
+}
+
+/* ---- Scrollbars (data-motion-scroll: thin / hidden) ------------------------------
+   The standard properties win over ::-webkit-scrollbar rules where both exist. */
+:where([data-motion-scroll="thin"]) :where(*) { scrollbar-width: thin; scrollbar-color: var(--md-scroll) transparent; }
+:where([data-motion-scroll="hidden"]) :where(*) { scrollbar-width: none; }
+
+/* ---- Top bar accent (data-motion-topline: line / gradient / glow) ---------------- */
+:where([data-motion-topline="line"]) :where(@sel(app.topbar)):not(#\9) { box-shadow: inset 0 -2px 0 var(--md-accent); }
+:where([data-motion-topline="gradient"]) :where(@sel(app.topbar)):not(#\9) {
+  background-image: linear-gradient(90deg, var(--md-accent), oklch(from var(--md-accent) l c calc(h + 70)), var(--md-accent));
+  background-size: 100% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+}
+:where([data-motion-topline="glow"]) :where(@sel(app.topbar)):not(#\9) {
+  box-shadow: inset 0 -1px 0 var(--md-accent), 0 4px 24px color-mix(in srgb, var(--md-accent) 35%, transparent);
+  position: relative;
+  z-index: 3;
+}

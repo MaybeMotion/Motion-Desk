@@ -7,8 +7,23 @@ const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const grid = $("themes"), swatches = $("swatches"), picker = $("picker");
 let filter = "all";
-let state = { theme: MD_DEFAULT, anim: true, compact: "off", trans: "slide", themefx: "circle", speed: "normal", font: "", hover: "pill", glow: "off", glass: false, polish: true, accent: null, daily: "off", custom: null, varsBy: null, rot: null, attrs: null, pool: null };
+let state = { theme: MD_DEFAULT, anim: true, compact: "off", trans: "slide", themefx: "circle", speed: "normal", font: "", hover: "pill", glow: "off", glass: "", polish: true, glowstyle: "", glowtone: "", texture: "", corners: "", badge: "", avatar: "", rows: "", scroll: "", topline: "", accent: null, daily: "off", custom: null, varsBy: null, rot: null, attrs: null, pool: null };
 // Transitions "Random" picks from (content.js chooses one per page load).
+// Look options stored as-is ("" = Zoho's own / the default) and passed
+// straight through as data-motion-* attributes.
+const PASS = ["glass", "glowstyle", "glowtone", "texture", "corners", "badge", "avatar", "rows", "scroll", "topline"];
+// What "Surprise me" picks from (theme and accent are kept).
+const SURPRISE = {
+  trans: ["slide", "fade", "zoom", "circle", "wipe", "wave", "split", "tilt", "spring", "flip", "drop", "swoop", "unfold", "glide"],
+  hover: ["pill", "lift", "glow", "nudge", "outline", "underline", "shine", "gradient", "neon", "spotlight"],
+  themefx: ["circle", "centre", "fade", "wipe", "blinds", "zoom"],
+  glow: ["soft", "vivid", "intense"], glowstyle: ["", "aurora", "spotlight", "mesh", "horizon", "halo", "split"],
+  glowtone: ["", "duo", "triad", "warm", "cool"], texture: ["", "", "grain", "dots", "grid", "lines"],
+  glass: ["on", "clear", "tint", "neon", "aurora"], corners: ["", "sharp", "round", "pill"], badge: ["", "soft", "solid", "pill", "dot"],
+  avatar: ["", "squircle", "square"], rows: ["", "zebra", "borderless"], topline: ["", "line", "gradient", "glow"],
+};
+// Settings that "Copy settings" carries (derived values are rebuilt).
+const SAVED = ["theme", "anim", "compact", "trans", "themefx", "speed", "font", "hover", "glow", "polish", "accent", "daily", "custom", ...PASS];
 const TRANSITIONS = ["slide", "fade", "zoom", "circle", "wipe", "wave", "split", "tilt", "spring", "flip", "drop", "swoop", "unfold", "glide"];
 
 // ---- colour maths (mirrors build-tool/src/color.rs + tokens.rs) ---------
@@ -120,7 +135,8 @@ function derive() {
   // Ready-made data-motion-* attributes for content.js (empty = removed).
   state.attrs = {
     anim: state.anim ? "on" : "off", compact: state.compact, trans: state.trans, themefx: state.themefx === "circle" ? "" : state.themefx, speed: state.speed,
-    font: state.font, hover: state.hover === "pill" ? "" : state.hover, glow: state.glow === "off" ? "" : state.glow, glass: state.glass ? "on" : "", polish: state.polish === false ? "off" : "",
+    font: state.font, hover: state.hover === "pill" ? "" : state.hover, glow: state.glow === "off" ? "" : state.glow, polish: state.polish === false ? "off" : "",
+    ...Object.fromEntries(PASS.map((k) => [k, state[k] || ""])),
   };
   state.pool = state.trans === "random" ? TRANSITIONS : null;
 }
@@ -168,7 +184,7 @@ function swatch(color, label) {
   b.addEventListener("click", () => set({ accent: color }));
   return b;
 }
-const segs = { trans: $("trans"), themefx: $("themefx"), speed: $("speed"), font: $("font"), hover: $("hover"), compact: $("compact"), glow: $("glow") };
+const segs = { trans: $("trans"), themefx: $("themefx"), speed: $("speed"), font: $("font"), hover: $("hover"), compact: $("compact"), glow: $("glow"), ...Object.fromEntries(PASS.map((k) => [k, $(k)])) };
 
 function render() {
   const shown = state.theme === "off" ? MD_DEFAULT : today();
@@ -188,7 +204,6 @@ function render() {
   picker.value = current;
   $("reset-accent").hidden = !state.accent;
   $("anim").checked = state.anim;
-  $("glass").checked = state.glass;
   $("polish").checked = state.polish !== false;
   $("daily").value = state.daily;
   $("off").setAttribute("aria-pressed", String(state.theme === "off"));
@@ -227,7 +242,25 @@ $("daily").addEventListener("change", () => set({ daily: $("daily").value }));
 picker.addEventListener("input", () => set({ accent: picker.value }));
 $("reset-accent").addEventListener("click", () => set({ accent: null }));
 $("anim").addEventListener("change", () => set({ anim: $("anim").checked }));
-$("glass").addEventListener("change", () => set({ glass: $("glass").checked }));
+const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+$("surprise").addEventListener("click", () => set({ ...Object.fromEntries(Object.entries(SURPRISE).map(([k, v]) => [k, pickOne(v)])), anim: true, polish: true }));
+$("reset").addEventListener("click", () => set({ anim: true, compact: "off", trans: "slide", themefx: "circle", speed: "normal", font: "", hover: "pill", glow: "off", polish: true, accent: null, daily: "off", ...Object.fromEntries(PASS.map((k) => [k, ""])) }));
+$("export").addEventListener("click", async () => {
+  const text = JSON.stringify({ motiondesk: 1, ...Object.fromEntries(SAVED.map((k) => [k, state[k]])) });
+  try { await navigator.clipboard.writeText(text); $("export").textContent = "Copied ✓"; }
+  catch { $("import-box").hidden = false; $("import-text").value = text; $("import-text").select(); $("import-msg").textContent = "Copy this text"; }
+  setTimeout(() => ($("export").textContent = "Copy settings"), 1600);
+});
+$("import").addEventListener("click", () => { $("import-box").hidden = !$("import-box").hidden; $("import-text").focus(); });
+$("import-apply").addEventListener("click", () => {
+  try {
+    const v = JSON.parse($("import-text").value);
+    if (!v || v.motiondesk !== 1) throw 0;
+    set(Object.fromEntries(SAVED.filter((k) => k in v).map((k) => [k, v[k]])));
+    if (state.custom) { $("c-bg").value = state.custom.bg; $("c-accent").value = state.custom.accent; previewMaker(); }
+    $("import-msg").textContent = "Applied ✓"; $("import-text").value = "";
+  } catch { $("import-msg").textContent = "That isn't copied MotionDesk settings"; }
+});
 $("polish").addEventListener("change", () => set({ polish: $("polish").checked }));
 $("off").addEventListener("click", () => set({ theme: state.theme === "off" ? MD_DEFAULT : "off", daily: "off" }));
 $("c-bg").addEventListener("input", previewMaker);
@@ -239,6 +272,9 @@ chrome.storage.local.get(K, (r) => {
   // Older versions stored Compact as true/false.
   if (state.compact === true) state.compact = "on";
   if (state.compact === false) state.compact = "off";
+  // Older versions stored Glass menus as true/false.
+  if (state.glass === true) state.glass = "on";
+  if (state.glass === false) state.glass = "";
   if (state.custom) { $("c-bg").value = state.custom.bg; $("c-accent").value = state.custom.accent; }
   derive();
   render();

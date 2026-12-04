@@ -22,7 +22,8 @@
   opacity: 0;
 }
 :where([data-motion-anim="on"]) @sel(list.row)::before {
-  background: var(--md-hover);
+  background: color-mix(in srgb, var(--md-accent) 12%, var(--md-hover));
+  box-shadow: inset 3px 0 0 var(--md-accent);
   transform: scale(0.97, 0.8);
   transition: opacity var(--md-dur) var(--md-ease-out), transform var(--md-dur-open) var(--md-ease-pop),
     background-color var(--md-dur) var(--md-ease-out);

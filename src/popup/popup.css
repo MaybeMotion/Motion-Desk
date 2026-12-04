@@ -148,3 +148,8 @@ code { font-family: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace; f
 .stack { display: flex; flex-direction: column; gap: 6px; padding: 5px 2px; }
 .seg.grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .seg.grid button { padding: 4px 0; }
+#import-box textarea { width: 100%; box-sizing: border-box; resize: vertical; font: 11px ui-monospace, Menlo, monospace; color: var(--md-text); background: var(--md-surface); border: 1px solid var(--md-border); border-radius: 8px; padding: 6px; }
+.row-actions { flex-wrap: wrap; }
+.row .seg { flex-wrap: wrap; justify-content: flex-end; }
+[hidden] { display: none !important; }
+.stack > .seg:not(.grid) button { flex: 1; }

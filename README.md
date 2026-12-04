@@ -252,11 +252,12 @@ A file in `%APPDATA%\Motion\themes` with the same name overrides one.
   Each style only sets which keyframes/curves the shared rules use
   (`--md-kf-*`, `--md-ease-*`), so adding one is a few lines in
   `src/css/65-transitions.css`.
-- **Row hover**: Pill (default), Lift, Glow (accent ring), Nudge (slides right
-  with an accent bar), Outline (accent ring, no fill), Line (accent underline
-  sweeps in), Shine (a band of light sweeps across), Plain (Zoho's own). All
-  of them also work in Table View (`src/css/85-hover.css`), drawn in an
-  overlay above Table View's opaque sticky cells.
+- **Row hover**: Pill (default), Lift, Glow, Nudge, Outline, Line, Shine,
+  **Gradient** (accent light from the left), **Neon** (glowing accent tube),
+  **Spotlight** (a pool of accent light) and Plain (Zoho's own). In Table View
+  every style also tints the hovered row's cells (`--md-hx`). The looks
+  (tints, rings, bars, glows) show even with Animations off or macOS / Windows
+  "Reduce motion" on; only the movement needs motion (`src/css/85-hover.css`).
 - **Hover polish** (on by default): navigation items slide, module and ticket
   tabs rise, top bar icons pop, ticket cards lift, toolbar buttons press in,
   the + button glows, a row's quick-action icons pop, dropdown items slide
@@ -266,13 +267,35 @@ A file in `%APPDATA%\Motion\themes` with the same name overrides one.
   the middle), Fade, Wipe (left to right), Blinds (horizontal slats), Zoom
   (the new theme settles in from slightly larger) or Off (instant).
 - **Density**: Roomy / Cozy (58px rows) / Compact (46px).
-- **Ambient glow**: Off / Soft / Vivid pools of accent light behind lists and
-  tickets (a static background, painted once). The list toolbar and Table
-  View's column headers turn translucent so the glow runs under them instead
-  of stopping at their edge.
-- **Glass menus**: dropdowns, menus, popovers and tooltips become frosted
-  glass: 58% of the elevated colour, `blur(22px) saturate(1.8)` behind, a
-  hairline edge and a top highlight.
+- **Corners**: Sharp / Zoho / Round / Pill for menus, buttons, cards, badges.
+
+Atmosphere:
+
+- **Ambient glow** strength: Off / Soft / Vivid / Intense. **Glow shape**:
+  Corners, Aurora (bands across the top), Spotlight (top centre), Mesh (every
+  corner), Horizon (rising from the bottom), Halo (round the edges), Split
+  (left and right). **Glow colours**: Accent, Duo (accent + a neighbouring
+  hue), Triad (three hues), Warm, Cool. All static backgrounds, painted once.
+  The list toolbar and Table View's column headers turn translucent so the
+  glow runs under them instead of stopping at their edge.
+- **Texture**: None / Grain / Dots / Grid / Lines, layered over the glow.
+- **Glass menus**: Off / Frost / Clear / Tint / Neon / Aurora. Dropdowns,
+  menus, popovers, tooltips and side drawers turn to glass. Over Zoho's flat
+  backgrounds a blur alone is invisible, so every style also has a sheen, a
+  bright hairline edge and a top highlight.
+
+Details:
+
+- **Status badges**: Outline (Zoho) / Soft / Solid / Pill / Dot, each in the
+  status's own colour. **Avatars**: Circle / Squircle / Square.
+- **Row lines**: Lines / Zebra / None. **Scrollbars**: Zoho / Thin / Hidden.
+- **Top bar accent**: Off / Line / Gradient / Glow.
+- Selected text is tinted with the accent.
+
+Settings: **Randomise look** (keeps your theme), **Copy settings** / **Paste**
+(move your setup to another computer as a line of text), **Reset**.
+New look options live in `src/css/88-extras.css` and are stored as-is in the
+popup (`PASS` in `popup.js`), so adding one needs no content-script change.
 
 Read tickets (opened, nothing new) are greyed in every list view; new tickets
 and tickets with a reply stay bright and bold. Zoho's own read-text variables
